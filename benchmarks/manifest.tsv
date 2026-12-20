@@ -1,0 +1,5 @@
+accession	url	status	bytes	sha256	local_source
+GSE264477	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE264nnn/GSE264477/suppl/GSE264477_Tumor.T.RPKM.csv.gz	gzip_read_and_hashed	3609699	f6c186751b0d3569f5e7bedeb7df11f0fd1e6ceff0daee8718f0c45491b2ae72	user_download
+GSE103203	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103203/suppl/GSE103203_em_gene_exp.txt.gz	gzip_read_and_hashed	1079126	916902ee509dd3b406282deaba25d5d93e35b867d0fe52d1c77f498f83e9d410	user_download
+GSE168405	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168405/suppl/GSE168405_assembloid_counts.csv.gz	gzip_read_and_hashed	11086518	ed585eedcd81b2a09d2c6fc66d799fbc183512a470be784aadc8d7a9c8a809f7	user_download
+GSE168405_metadata	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE168nnn/GSE168405/suppl/GSE168405_assembloid_metadata.csv.gz	gzip_read_and_hashed	37761	c4b3ed53f999b78e8ba1c7a16bc697c7ebacc2d0e87f3f6fc7acf09e7696cc17	user_download

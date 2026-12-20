@@ -1,12 +1,43 @@
-# CellGemma Tumor-Immune Sensitization: Empirical Stress Test & Audit
+# Vitarium
+
+**Can a simulation predict what a lab will measure when two cell populations share an environment?**
+
+Vitarium is a research project exploring that question with CellGemma. The goal is to start with the recorded conditions of an experiment, predict how gene expression changes in each population, then compare those predictions with measurements held back from the simulation.
+
+The current benchmarks cover baseline predictions and synthetic tests. The ability to reproduce real co-culture outcomes with CellGemma remains an open question.
+
+## Explore the project
+
+- [Project overview](docs/PROJECT.md) explains what a replay should show.
+- [Benchmark protocol](benchmarks/PROTOCOL.md) describes the data and evaluation.
+- [Audit and replay results](docs/AUDIT_AND_REPLAY.md) document the evidence and limitations.
+- [Development checklist](AGENT_TODO.md) tracks the remaining work.
+
+Run the local unit tests from the repository root.
+
+```sh
+python -B -m unittest discover -s benchmarks
+python -B -m unittest discover -s scripts
+```
+
+## Original CellGemma experiments
+
+This fork builds on [nminusonee/cellgemma-experiments](https://github.com/nminusonee/cellgemma-experiments). The historical results below describe that work. The replay audit revisits the interpretation of those results.
 
 > **Read the full programmatically verified synthesis & figures:** [`FINAL_REPORT.md`](FINAL_REPORT.md)  
 > **Reproducible verification script & canonical numbers:** [`scripts/verify_all_claims.py`](scripts/verify_all_claims.py) $\to$ [`scripts/verified_metrics.json`](scripts/verified_metrics.json)
 
 An independent **7,561-execution *in silico* stress test and failure-mode audit** (`7,610` scheduled slots incl. `49` skipped 0-token turns) of Google DeepMind's **`google/cellgemma-e4b`** across 13 iterations (`5,430` `tahoe` tumor drug/cytokine runs, `280` `k562` CRISPR runs, `1,391` executed heuristic closed-loop `tahoe` $\leftrightarrow$ `dong` runs, and `460` direct `dong` CD8⁺ T-cell runs), cross-referenced against all **379 `0.5 µM` compounds in `tahoebio/Tahoe-100M`** (`4,455` differential-expression rows).
 
-### Headline Verified Takeaways (Zero Hype, Audited From Raw JSONs)
-- **Pan-Cancer `Drug + IFN-γ` Factorial (9 PB20 Lines, Pure MHC-I Excluding `GPNMB`, `df = 9`):** **`6 / 9` lines pass Highest Single Agent (`HSA`, `p < 0.05`, BH-FDR `q <= 0.026`)**, but **only `2 / 9` show nominal super-additive synergy (`C - D - I > 0, p < 0.05`)** and **only `1 / 9` survives BH-FDR `q < 0.05`** (`A549 Combo_Afatinib+IFNG`, `q = 0.029`). `COLO 205` is lower than `Binimetinib` alone and nominally sub-additive (`p = 0.044`), while `LOX-IMVI` (`p = 0.16`) and `HS-578T` (`p = 0.92`) fail HSA. All `Drug + IFN-γ` prompts are double-OOD.
+The [CPU re-audit and replay handoff](docs/AUDIT_AND_REPLAY.md) documents truncation
+evidence, baseline scores, and the staged evaluation of two public expression
+time courses. See [agent tasks](AGENT_TODO.md) for the next benchmark gates.
+
+### Headline findings from saved simulations
+
+PB20 tests measure variation across ten model inputs assembled from two to three
+wells on one plate per line. The ten CD8 inputs come from one donor.
+- **Pan-Cancer `Drug + IFN-γ` Factorial (9 PB20 Lines, Pure MHC-I Excluding `GPNMB`, `df = 9`):** **`6 / 9` lines pass Highest Single Agent (`HSA`, `p < 0.05`, BH-FDR `q <= 0.026`)**, but **only `2 / 9` show nominal positive score-scale interactions (`C - D - I > 0, p < 0.05`)** and **only `1 / 9` survives BH-FDR `q < 0.05`** (`A549 Combo_Afatinib+IFNG`, `q = 0.029`). `COLO 205` is lower than `Binimetinib` alone and nominally sub-additive (`p = 0.044`), while `LOX-IMVI` (`p = 0.16`) and `HS-578T` (`p = 0.92`) fail HSA. All `Drug + IFN-γ` prompts are double-OOD.
 - **Single-Drug `Tahoe-100M` Audit Exposes Severe Ranking & Calibration Failures:** Even with `Tahoe-100M` in CellGemma's fine-tuning corpus, across-drug MHC-I ranking is near zero or negative (pooled R3/4/7/9 `A549` `n = 16` PB20 `r = +0.237`, `ρ = +0.127`, `B2M r = -0.128`), `CD274` (PD-L1) is muted (`~+0.001` typical), extreme non-MAPK `Tahoe-100M` inducers (`XRK3F2`, `9-ING-41`, `GSK1059615`, `Ipatasertib`, `ULK-101`) revert to `mean_delta_global`, and `Tofacitinib` (free-base `#373`) sign-inverts positive despite `-2.51` / `-1.70` experimental collapse. Among the 5 Round 9 tested superstars, only `ULK-101` suppresses `CD274` in all 3 lines (the others spike `CD274` in `HT-29`).
 - **Direct CD8⁺ T-Cell Screen (`dong`, Double-OOD, `70%–93%` Truncated):** `4 / 9` stimulated arms nominally suppressed acute effector output (`Trametinib p = 0.009`, `Ipatasertib p = 0.023`, `Dabrafenib p = 0.030`, `9-ING-41 p = 0.050`; `0 / 9` survive BH-FDR `q < 0.05`). Non-significant arms (`Binimetinib`, `Palbociclib`, `Panobinostat`) are inconclusive, not proven safe.
 - **K562 CRISPR & Track 3 Toy-Loop Caveats:** Predicting `PTPN2 + EGFR` synergy in an **`EGFR`-negative, MHC-I-deficient** cell line (`K562`) strongly indicates KG prompt-prior hallucination (and `WARS1` is confounded with ATF4/ISR stress). Track 3 v1–v4 is a deterministic `if/else` heuristic toy loop with identical `Source`/`Mean` prompts on Turns 2–3.

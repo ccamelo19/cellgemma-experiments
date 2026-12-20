@@ -60,7 +60,86 @@
       "combo_B2M": 0.182,
       "combo_PPP1R15A": 0.1551,
       "combo_stress_flagged": false,
-      "combo_reported_trunc_pct": 0.0,
+      "combo_reported_trunc_pct": null,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.091147
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.092814
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.035754,
+        "HLA-A": -0.010526,
+        "HLA-B": 0.038291,
+        "HLA-C": 0.026437,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 1,
+        "n_inputs_without_unique_well": 9,
+        "single_well_input_effects": {
+          "smp_1878": {
+            "n_inputs": 1,
+            "effect": 0.186107
+          }
+        },
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -97,7 +176,7 @@
         "p": 0.002856,
         "q_fdr": 0.02856
       },
-      "verdict": "Super-additive synergy (p<0.05)"
+      "verdict": "Positive score-scale interaction (p<0.05)"
     },
     {
       "cell_line": "A549",
@@ -112,7 +191,86 @@
       "combo_B2M": 0.1455,
       "combo_PPP1R15A": 0.2446,
       "combo_stress_flagged": true,
-      "combo_reported_trunc_pct": 0.0,
+      "combo_reported_trunc_pct": null,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.06221
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.056604
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.021475,
+        "HLA-A": -0.002192,
+        "HLA-B": 0.040297,
+        "HLA-C": 0.00144,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 1,
+        "n_inputs_without_unique_well": 9,
+        "single_well_input_effects": {
+          "smp_1878": {
+            "n_inputs": 1,
+            "effect": 0.03557
+          }
+        },
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -149,7 +307,7 @@
         "p": 0.061043,
         "q_fdr": 0.138394
       },
-      "verdict": "HSA-positive / additive (inter NS)"
+      "verdict": "HSA-positive (score-scale interaction NS)"
     },
     {
       "cell_line": "LoVo",
@@ -164,7 +322,81 @@
       "combo_B2M": 0.1394,
       "combo_PPP1R15A": 0.1732,
       "combo_stress_flagged": false,
-      "combo_reported_trunc_pct": 0.0,
+      "combo_reported_trunc_pct": null,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 0,
+          "completed": 0,
+          "unknown": 30,
+          "trunc_pct": null,
+          "evidence": {
+            "unknown:missing_reliable_stop_evidence": 30
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.040966
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.153847
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": -0.10841,
+        "HLA-A": -0.052589,
+        "HLA-B": 0.21453,
+        "HLA-C": -0.013755,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -201,7 +433,7 @@
         "p": 0.354322,
         "q_fdr": 0.506174
       },
-      "verdict": "HSA-positive / additive (inter NS)"
+      "verdict": "HSA-positive (score-scale interaction NS)"
     },
     {
       "cell_line": "COLO205",
@@ -217,6 +449,83 @@
       "combo_PPP1R15A": 0.1939,
       "combo_stress_flagged": false,
       "combo_reported_trunc_pct": 76.7,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 23,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 76.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 7,
+            "truncated:recorded_engine_flag": 23
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 14,
+          "completed": 16,
+          "unknown": 0,
+          "trunc_pct": 46.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 16,
+            "truncated:recorded_engine_flag": 14
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 25,
+          "completed": 5,
+          "unknown": 0,
+          "trunc_pct": 83.3,
+          "evidence": {
+            "completed:recorded_engine_flag": 5,
+            "truncated:recorded_engine_flag": 25
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": -0.196507
+        },
+        "completed_matched": {
+          "n_inputs": 1,
+          "n_seed_matches": 1,
+          "effect": -0.06495
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": -0.077518
+        },
+        "completed_matched": {
+          "n_inputs": 1,
+          "n_seed_matches": 1,
+          "effect": 0.10905
+        }
+      },
+      "score_interaction_components": {
+        "B2M": -0.102163,
+        "HLA-A": -0.096994,
+        "HLA-B": -0.052775,
+        "HLA-C": 0.054236,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -253,7 +562,7 @@
         "p": 0.044174,
         "q_fdr": 0.138394
       },
-      "verdict": "Sub-additive / antagonistic (p<0.05)"
+      "verdict": "Negative score-scale interaction (p<0.05)"
     },
     {
       "cell_line": "HT29",
@@ -269,6 +578,83 @@
       "combo_PPP1R15A": 0.204,
       "combo_stress_flagged": true,
       "combo_reported_trunc_pct": 90.0,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 27,
+          "completed": 3,
+          "unknown": 0,
+          "trunc_pct": 90.0,
+          "evidence": {
+            "completed:recorded_engine_flag": 3,
+            "truncated:recorded_engine_flag": 27
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 21,
+          "completed": 9,
+          "unknown": 0,
+          "trunc_pct": 70.0,
+          "evidence": {
+            "completed:recorded_engine_flag": 9,
+            "truncated:recorded_engine_flag": 21
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 28,
+          "completed": 2,
+          "unknown": 0,
+          "trunc_pct": 93.3,
+          "evidence": {
+            "completed:recorded_engine_flag": 2,
+            "truncated:recorded_engine_flag": 28
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.022073
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.080648
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.038965,
+        "HLA-A": -0.01407,
+        "HLA-B": 0.047346,
+        "HLA-C": -0.051358,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -305,7 +691,7 @@
         "p": 0.538912,
         "q_fdr": 0.67364
       },
-      "verdict": "HSA-positive / additive (inter NS)"
+      "verdict": "HSA-positive (score-scale interaction NS)"
     },
     {
       "cell_line": "Hs766T",
@@ -321,6 +707,88 @@
       "combo_PPP1R15A": 0.2367,
       "combo_stress_flagged": true,
       "combo_reported_trunc_pct": 93.3,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 28,
+          "completed": 2,
+          "unknown": 0,
+          "trunc_pct": 93.3,
+          "evidence": {
+            "completed:recorded_engine_flag": 2,
+            "truncated:recorded_engine_flag": 28
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 26,
+          "completed": 4,
+          "unknown": 0,
+          "trunc_pct": 86.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 4,
+            "truncated:recorded_engine_flag": 26
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 26,
+          "completed": 4,
+          "unknown": 0,
+          "trunc_pct": 86.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 4,
+            "truncated:recorded_engine_flag": 26
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.206453
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.240121
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.061799,
+        "HLA-A": 0.020146,
+        "HLA-B": 0.111474,
+        "HLA-C": -0.009587,
+        "clipped_CD274_penalty": 0.022622
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 3,
+        "n_inputs_without_unique_well": 7,
+        "single_well_input_effects": {
+          "smp_2096": {
+            "n_inputs": 3,
+            "effect": 0.286869
+          }
+        },
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -357,7 +825,7 @@
         "p": 0.116895,
         "q_fdr": 0.194825
       },
-      "verdict": "HSA-positive / additive (inter NS)"
+      "verdict": "HSA-positive (score-scale interaction NS)"
     },
     {
       "cell_line": "LOX_IMVI",
@@ -373,6 +841,83 @@
       "combo_PPP1R15A": 0.2264,
       "combo_stress_flagged": true,
       "combo_reported_trunc_pct": 76.7,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 23,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 76.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 7,
+            "truncated:recorded_engine_flag": 23
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 23,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 76.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 7,
+            "truncated:recorded_engine_flag": 23
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 29,
+          "completed": 1,
+          "unknown": 0,
+          "trunc_pct": 96.7,
+          "evidence": {
+            "completed:recorded_engine_flag": 1,
+            "truncated:recorded_engine_flag": 29
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.006933
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.039624
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": -0.092785,
+        "HLA-A": 0.027363,
+        "HLA-B": 0.060272,
+        "HLA-C": 0.011515,
+        "clipped_CD274_penalty": 0.000568
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -425,6 +970,82 @@
       "combo_PPP1R15A": 0.1349,
       "combo_stress_flagged": false,
       "combo_reported_trunc_pct": 100.0,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 30,
+          "completed": 0,
+          "unknown": 0,
+          "trunc_pct": 100.0,
+          "evidence": {
+            "truncated:recorded_engine_or_cap_flag": 30
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 29,
+          "completed": 1,
+          "unknown": 0,
+          "trunc_pct": 96.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 1,
+            "truncated:recorded_engine_or_cap_flag": 29
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 23,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 76.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 7,
+            "truncated:recorded_engine_or_cap_flag": 23
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.208516
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.325636
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.012087,
+        "HLA-A": 0.080825,
+        "HLA-B": 0.142795,
+        "HLA-C": -0.028381,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -461,7 +1082,7 @@
         "p": 0.069197,
         "q_fdr": 0.138394
       },
-      "verdict": "HSA-positive / additive (inter NS)"
+      "verdict": "HSA-positive (score-scale interaction NS)"
     },
     {
       "cell_line": "KATOIII",
@@ -477,6 +1098,88 @@
       "combo_PPP1R15A": 0.1396,
       "combo_stress_flagged": false,
       "combo_reported_trunc_pct": 86.7,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 26,
+          "completed": 4,
+          "unknown": 0,
+          "trunc_pct": 86.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 4,
+            "truncated:recorded_engine_or_cap_flag": 26
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 14,
+          "completed": 16,
+          "unknown": 0,
+          "trunc_pct": 46.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 16,
+            "truncated:recorded_engine_or_cap_flag": 14
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 21,
+          "completed": 9,
+          "unknown": 0,
+          "trunc_pct": 70.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 9,
+            "truncated:recorded_engine_or_cap_flag": 21
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.251588
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.325303
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": 0.078734,
+        "HLA-A": 0.06941,
+        "HLA-B": 0.123858,
+        "HLA-C": -0.021604,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 1,
+        "n_inputs_without_unique_well": 9,
+        "single_well_input_effects": {
+          "smp_2096": {
+            "n_inputs": 1,
+            "effect": -0.182077
+          }
+        },
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -513,7 +1216,7 @@
         "p": 0.030991,
         "q_fdr": 0.138394
       },
-      "verdict": "Super-additive synergy (p<0.05)"
+      "verdict": "Positive score-scale interaction (p<0.05)"
     },
     {
       "cell_line": "HS578T",
@@ -529,6 +1232,83 @@
       "combo_PPP1R15A": 0.1907,
       "combo_stress_flagged": false,
       "combo_reported_trunc_pct": 90.0,
+      "experimental_units": {
+        "pseudobulk_inputs": 10,
+        "source_plates": 1,
+        "inference_scope": "variation across model inputs"
+      },
+      "truncation": {
+        "combo": {
+          "n": 30,
+          "truncated": 27,
+          "completed": 3,
+          "unknown": 0,
+          "trunc_pct": 90.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 3,
+            "truncated:recorded_engine_or_cap_flag": 27
+          }
+        },
+        "drug": {
+          "n": 30,
+          "truncated": 17,
+          "completed": 13,
+          "unknown": 0,
+          "trunc_pct": 56.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 13,
+            "truncated:recorded_engine_or_cap_flag": 17
+          }
+        },
+        "ifng": {
+          "n": 30,
+          "truncated": 25,
+          "completed": 5,
+          "unknown": 0,
+          "trunc_pct": 83.3,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 5,
+            "truncated:recorded_engine_or_cap_flag": 25
+          }
+        }
+      },
+      "score_interaction_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": 0.02119
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "matched_seed_hsa_sensitivity": {
+        "all_matched": {
+          "n_inputs": 10,
+          "n_seed_matches": 30,
+          "effect": -0.030303
+        },
+        "completed_matched": {
+          "n_inputs": 0,
+          "n_seed_matches": 0,
+          "effect": null
+        }
+      },
+      "score_interaction_components": {
+        "B2M": -0.119323,
+        "HLA-A": 0.059886,
+        "HLA-B": 0.057472,
+        "HLA-C": 0.021965,
+        "clipped_CD274_penalty": 0.00119
+      },
+      "well_sensitivity": {
+        "n_inputs_with_one_source_well": 0,
+        "n_inputs_without_unique_well": 10,
+        "single_well_input_effects": {},
+        "equal_well_effect": null
+      },
       "vs_IFNG": {
         "n": 10,
         "df": 9,
@@ -569,12 +1349,51 @@
     }
   ],
   "stageA_direct_tcell_safety_all9": {
+    "experimental_units": {
+      "pseudobulk_inputs": 10,
+      "donors": 1,
+      "inference_scope": "variation across model inputs"
+    },
+    "stim_truncation": {
+      "n": 30,
+      "truncated": 28,
+      "completed": 2,
+      "unknown": 0,
+      "trunc_pct": 93.3,
+      "evidence": {
+        "completed:recorded_engine_or_cap_flag": 2,
+        "truncated:recorded_engine_or_cap_flag": 28
+      }
+    },
     "stim_eff_mean": 1.5576,
     "stim_exh_mean": 0.7928,
     "arms": [
       {
         "condition": "9-ING-41_0.25uM+Stim",
         "trunc_pct": 80.0,
+        "truncation": {
+          "n": 30,
+          "truncated": 24,
+          "completed": 6,
+          "unknown": 0,
+          "trunc_pct": 80.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 6,
+            "truncated:recorded_engine_or_cap_flag": 24
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.892374
+          },
+          "completed_matched": {
+            "n_inputs": 0,
+            "n_seed_matches": 0,
+            "effect": null
+          }
+        },
         "eff_mean": 0.6652,
         "exh_mean": 0.4388,
         "dEff": {
@@ -617,6 +1436,29 @@
       {
         "condition": "Abemaciclib_0.5uM+Stim",
         "trunc_pct": 93.3,
+        "truncation": {
+          "n": 30,
+          "truncated": 28,
+          "completed": 2,
+          "unknown": 0,
+          "trunc_pct": 93.3,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 2,
+            "truncated:recorded_engine_or_cap_flag": 28
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.499622
+          },
+          "completed_matched": {
+            "n_inputs": 0,
+            "n_seed_matches": 0,
+            "effect": null
+          }
+        },
         "eff_mean": 1.058,
         "exh_mean": 0.9677,
         "dEff": {
@@ -659,6 +1501,29 @@
       {
         "condition": "Afatinib_0.25uM+Stim",
         "trunc_pct": 70.0,
+        "truncation": {
+          "n": 30,
+          "truncated": 21,
+          "completed": 9,
+          "unknown": 0,
+          "trunc_pct": 70.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 9,
+            "truncated:recorded_engine_or_cap_flag": 21
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.746245
+          },
+          "completed_matched": {
+            "n_inputs": 1,
+            "n_seed_matches": 1,
+            "effect": -0.59825
+          }
+        },
         "eff_mean": 0.8113,
         "exh_mean": 0.4085,
         "dEff": {
@@ -701,6 +1566,29 @@
       {
         "condition": "Binimetinib_0.25uM+Stim",
         "trunc_pct": 90.0,
+        "truncation": {
+          "n": 30,
+          "truncated": 27,
+          "completed": 3,
+          "unknown": 0,
+          "trunc_pct": 90.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 3,
+            "truncated:recorded_engine_or_cap_flag": 27
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.336643
+          },
+          "completed_matched": {
+            "n_inputs": 0,
+            "n_seed_matches": 0,
+            "effect": null
+          }
+        },
         "eff_mean": 1.2209,
         "exh_mean": 0.5778,
         "dEff": {
@@ -743,6 +1631,29 @@
       {
         "condition": "Dabrafenib_0.25uM+Stim",
         "trunc_pct": 76.7,
+        "truncation": {
+          "n": 30,
+          "truncated": 23,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 76.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 7,
+            "truncated:recorded_engine_or_cap_flag": 23
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.568631
+          },
+          "completed_matched": {
+            "n_inputs": 1,
+            "n_seed_matches": 1,
+            "effect": -0.41934
+          }
+        },
         "eff_mean": 0.989,
         "exh_mean": 0.7,
         "dEff": {
@@ -785,6 +1696,29 @@
       {
         "condition": "Ipatasertib_0.25uM+Stim",
         "trunc_pct": 86.7,
+        "truncation": {
+          "n": 30,
+          "truncated": 26,
+          "completed": 4,
+          "unknown": 0,
+          "trunc_pct": 86.7,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 4,
+            "truncated:recorded_engine_or_cap_flag": 26
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -1.333839
+          },
+          "completed_matched": {
+            "n_inputs": 1,
+            "n_seed_matches": 1,
+            "effect": -0.59825
+          }
+        },
         "eff_mean": 0.2238,
         "exh_mean": 0.533,
         "dEff": {
@@ -827,6 +1761,29 @@
       {
         "condition": "Palbociclib_0.5uM+Stim",
         "trunc_pct": 90.0,
+        "truncation": {
+          "n": 30,
+          "truncated": 27,
+          "completed": 3,
+          "unknown": 0,
+          "trunc_pct": 90.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 3,
+            "truncated:recorded_engine_or_cap_flag": 27
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.229196
+          },
+          "completed_matched": {
+            "n_inputs": 0,
+            "n_seed_matches": 0,
+            "effect": null
+          }
+        },
         "eff_mean": 1.3284,
         "exh_mean": 0.6905,
         "dEff": {
@@ -869,6 +1826,29 @@
       {
         "condition": "Panobinostat_0.5uM+Stim",
         "trunc_pct": 80.0,
+        "truncation": {
+          "n": 30,
+          "truncated": 24,
+          "completed": 6,
+          "unknown": 0,
+          "trunc_pct": 80.0,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 6,
+            "truncated:recorded_engine_or_cap_flag": 24
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.240687
+          },
+          "completed_matched": {
+            "n_inputs": 1,
+            "n_seed_matches": 1,
+            "effect": -0.59825
+          }
+        },
         "eff_mean": 1.3169,
         "exh_mean": 1.0461,
         "dEff": {
@@ -911,6 +1891,29 @@
       {
         "condition": "Trametinib_0.25uM+Stim",
         "trunc_pct": 83.3,
+        "truncation": {
+          "n": 30,
+          "truncated": 25,
+          "completed": 5,
+          "unknown": 0,
+          "trunc_pct": 83.3,
+          "evidence": {
+            "completed:recorded_engine_or_cap_flag": 5,
+            "truncated:recorded_engine_or_cap_flag": 25
+          }
+        },
+        "dEff_sensitivity": {
+          "all_matched": {
+            "n_inputs": 10,
+            "n_seed_matches": 30,
+            "effect": -0.984815
+          },
+          "completed_matched": {
+            "n_inputs": 1,
+            "n_seed_matches": 1,
+            "effect": 0.0
+          }
+        },
         "eff_mean": 0.5728,
         "exh_mean": 0.3883,
         "dEff": {
@@ -971,6 +1974,17 @@
       {
         "regime": "R0_T0.7_rp1.00",
         "trunc_pct": 20.0,
+        "truncation": {
+          "n": 20,
+          "truncated": 4,
+          "completed": 16,
+          "unknown": 0,
+          "trunc_pct": 20.0,
+          "evidence": {
+            "completed:finish_reason": 16,
+            "truncated:finish_reason": 4
+          }
+        },
         "raw_11gene": {
           "n": 11,
           "df": 9,
@@ -989,6 +2003,17 @@
       {
         "regime": "R1_T0.7_rp1.05",
         "trunc_pct": 80.0,
+        "truncation": {
+          "n": 20,
+          "truncated": 16,
+          "completed": 4,
+          "unknown": 0,
+          "trunc_pct": 80.0,
+          "evidence": {
+            "completed:finish_reason": 4,
+            "truncated:finish_reason": 16
+          }
+        },
         "raw_11gene": {
           "n": 11,
           "df": 9,
@@ -1007,6 +2032,17 @@
       {
         "regime": "R2_T0.7_rp1.10",
         "trunc_pct": 75.0,
+        "truncation": {
+          "n": 20,
+          "truncated": 15,
+          "completed": 5,
+          "unknown": 0,
+          "trunc_pct": 75.0,
+          "evidence": {
+            "completed:finish_reason": 5,
+            "truncated:finish_reason": 15
+          }
+        },
         "raw_11gene": {
           "n": 11,
           "df": 9,
@@ -1025,6 +2061,17 @@
       {
         "regime": "R3_T0.3_rp1.05",
         "trunc_pct": 65.0,
+        "truncation": {
+          "n": 20,
+          "truncated": 13,
+          "completed": 7,
+          "unknown": 0,
+          "trunc_pct": 65.0,
+          "evidence": {
+            "completed:finish_reason": 7,
+            "truncated:finish_reason": 13
+          }
+        },
         "raw_11gene": {
           "n": 11,
           "df": 9,
@@ -1043,6 +2090,17 @@
       {
         "regime": "R4_T0.0_rp1.05",
         "trunc_pct": 40.0,
+        "truncation": {
+          "n": 10,
+          "truncated": 4,
+          "completed": 6,
+          "unknown": 0,
+          "trunc_pct": 40.0,
+          "evidence": {
+            "completed:finish_reason": 6,
+            "truncated:finish_reason": 4
+          }
+        },
         "raw_11gene": {
           "n": 11,
           "df": 9,
@@ -1290,6 +2348,5122 @@
           "sd": 3.48446,
           "t": -2.152,
           "p": 0.097753
+        }
+      }
+    ]
+  },
+  "saved_single_agent_decoder_benchmark": {
+    "mean_delta_global_rounded_from_round10": {
+      "B2M": 0.05768,
+      "HLA-A": 0.00862,
+      "HLA-B": -0.01607,
+      "HLA-C": -0.00138,
+      "CD274": 0.00119
+    },
+    "round10_baseline_reconstruction_disagreements": {
+      "B2M": 0,
+      "HLA-A": 0,
+      "HLA-B": 0,
+      "HLA-C": 12,
+      "CD274": 0
+    },
+    "matched_groups": 52,
+    "matched_conditions": 28,
+    "unmatched_groups": [
+      [
+        "round10_pseudobulk_revalidation_results.json",
+        "",
+        "Hs766T",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round10_pseudobulk_revalidation_results.json",
+        "",
+        "LOX_IMVI",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "HS578T",
+        "Afatinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "HS578T",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "HS578T",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "KATOIII",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "KATOIII",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "SNU423",
+        "Afatinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "SNU423",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round11_new_organs_pb20_results.json",
+        "",
+        "SNU423",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Abemaciclib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Adagrasib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Alpelisib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Azacitidine",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Birabresib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Bortezomib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Carfilzomib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Doxorubicin",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Entinostat",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Everolimus",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Olaparib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Palbociclib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Pinometostat",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Ribociclib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Romidepsin",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Ruxolitinib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Selumetinib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Sotorasib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Tazemetostat",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Topotecan",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_a",
+        "A549",
+        "Vorinostat",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_b",
+        "A549",
+        "Carfilzomib",
+        0.5
+      ],
+      [
+        "round1_a549_results.json",
+        "stage_b",
+        "A549",
+        "Ruxolitinib",
+        0.5
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Afatinib",
+        0.05
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Afatinib",
+        5.0
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Binimetinib",
+        0.05
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Binimetinib",
+        5.0
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Erlotinib",
+        0.05
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Erlotinib",
+        5.0
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "A549",
+        "Osimertinib",
+        5.0
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "LoVo",
+        "Afatinib",
+        0.5
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "LoVo",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "LoVo",
+        "Erlotinib",
+        0.5
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "LoVo",
+        "Ruxolitinib",
+        0.5
+      ],
+      [
+        "round2_dose_lovo_results.json",
+        "",
+        "LoVo",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round3_ifng_factorial_results.json",
+        "",
+        "LoVo",
+        "Afatinib",
+        0.5
+      ],
+      [
+        "round3_ifng_factorial_results.json",
+        "",
+        "LoVo",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round5_lowdose_results.json",
+        "",
+        "A549",
+        "Binimetinib",
+        0.1
+      ],
+      [
+        "round5_lowdose_results.json",
+        "",
+        "COLO205",
+        "Afatinib",
+        0.1
+      ],
+      [
+        "round5_lowdose_results.json",
+        "",
+        "COLO205",
+        "Binimetinib",
+        0.1
+      ],
+      [
+        "round5_lowdose_results.json",
+        "",
+        "COLO205",
+        "Binimetinib",
+        0.25
+      ],
+      [
+        "round6_ht29_results.json",
+        "",
+        "HT29",
+        "Decitabine",
+        0.5
+      ],
+      [
+        "round6_ht29_results.json",
+        "",
+        "HT29",
+        "Erlotinib",
+        0.5
+      ],
+      [
+        "round6_ht29_results.json",
+        "",
+        "HT29",
+        "Panobinostat",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "A549",
+        "Abemaciclib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "A549",
+        "Dabrafenib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "A549",
+        "Palbociclib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "A549",
+        "Vemurafenib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "COLO205",
+        "Abemaciclib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "COLO205",
+        "Dabrafenib",
+        0.5
+      ],
+      [
+        "round7_cdk46_braf_results.json",
+        "",
+        "COLO205",
+        "Palbociclib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "Hs766T",
+        "Afatinib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "Hs766T",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "Hs766T",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "LOX_IMVI",
+        "Binimetinib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "LOX_IMVI",
+        "Dabrafenib",
+        0.5
+      ],
+      [
+        "round8_pancreas_melanoma_results.json",
+        "",
+        "LOX_IMVI",
+        "Trametinib",
+        0.5
+      ],
+      [
+        "round9_tahoe_superstars_results.json",
+        "",
+        "A549",
+        "Erdafitinib",
+        0.5
+      ]
+    ],
+    "excluded_compound_form_mismatches": [
+      "XRK3F2"
+    ],
+    "by_group": [
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.301919,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.127273
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.359175,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.220812,
+              "sign_accuracy": 1,
+              "spearman": -0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.311974,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.301966,
+              "sign_accuracy": 0.6,
+              "spearman": 0.1
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Tofacitinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.519179,
+              "sign_accuracy": 0.4,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.503946,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.620532,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.596297,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.609152,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "condition": [
+          "HT29",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.42163,
+              "sign_accuracy": 0.454545,
+              "spearman": -0.054545
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.448321,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.418036,
+              "sign_accuracy": 0.6,
+              "spearman": -0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.45517,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.445162,
+              "sign_accuracy": 0.6,
+              "spearman": -0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "condition": [
+          "HT29",
+          "Trametinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.395973,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.327273
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.448124,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.335863,
+              "sign_accuracy": 0.4,
+              "spearman": 0.1
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.394184,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.384652,
+              "sign_accuracy": 0.4,
+              "spearman": 0.1
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round13_runaway_mitigation_results.json",
+        "regime": "R0_T0.7_rp1.00",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 20,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.07587,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.763636
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 11,
+              "mae_ln": 0.079022,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.772727
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.071955,
+              "sign_accuracy": 0.6,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 5,
+              "mae_ln": 0.07548,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round13_runaway_mitigation_results.json",
+        "regime": "R1_T0.7_rp1.05",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 20,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.079279,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.763636
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 11,
+              "mae_ln": 0.08066,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.772727
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.078603,
+              "sign_accuracy": 0.6,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 5,
+              "mae_ln": 0.072592,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round13_runaway_mitigation_results.json",
+        "regime": "R2_T0.7_rp1.10",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 20,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.081159,
+              "sign_accuracy": 0.545455,
+              "spearman": 0.7
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 11,
+              "mae_ln": 0.079381,
+              "sign_accuracy": 0.545455,
+              "spearman": 0.654545
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.056783,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 5,
+              "mae_ln": 0.055657,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round13_runaway_mitigation_results.json",
+        "regime": "R3_T0.3_rp1.05",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 20,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.087206,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.672727
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 11,
+              "mae_ln": 0.077941,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.672727
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.06792,
+              "sign_accuracy": 0.6,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 5,
+              "mae_ln": 0.053141,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round13_runaway_mitigation_results.json",
+        "regime": "R4_T0.0_rp1.05",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.089027,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.445455
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 11,
+              "mae_ln": 0.081998,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.454545
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.074615,
+              "sign_accuracy": 0.8,
+              "spearman": 0.5
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "dedup": {
+              "n": 5,
+              "mae_ln": 0.060111,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.074239,
+              "sign_accuracy": 0.875,
+              "spearman": 0.785714
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.129671,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.099273,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.125487,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.108499,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Belinostat",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.50768,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.445195,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.560929,
+              "sign_accuracy": 0.5,
+              "spearman": 0.2
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.55502,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.56728,
+              "sign_accuracy": 0.5,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.286981,
+              "sign_accuracy": 0.75,
+              "spearman": 0.666667
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.324107,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.285385,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.30687,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.296862,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Cobimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.287373,
+              "sign_accuracy": 0.5,
+              "spearman": 0.261905
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.279962,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.223402,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.234353,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.227241,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Decitabine",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.44939,
+              "sign_accuracy": 0.375,
+              "spearman": 0.52381
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.479216,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.325494,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.335053,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.325521,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Erlotinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.220811,
+              "sign_accuracy": 0.75,
+              "spearman": 0.714286
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.27083,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.260795,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.290775,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.274263,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Osimertinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.261829,
+              "sign_accuracy": 0.875,
+              "spearman": 0.357143
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.308875,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.223805,
+              "sign_accuracy": 0.8,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.241853,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.228865,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Panobinostat",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.893313,
+              "sign_accuracy": 0.375,
+              "spearman": 0.261905
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.86802,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.86503,
+              "sign_accuracy": 0.6,
+              "spearman": 0.7
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.863925,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.873457,
+              "sign_accuracy": 0.6,
+              "spearman": 0.7
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "condition": [
+          "A549",
+          "Trametinib",
+          0.5
+        ],
+        "n_saved_predictions": 10,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.413268,
+              "sign_accuracy": 0.75,
+              "spearman": 0.452381
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.448354,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.337204,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.357733,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.347725,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "condition": [
+          "A549",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 60,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.069193,
+              "sign_accuracy": 0.875,
+              "spearman": 0.785714
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.129671,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.100397,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.125487,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.108499,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "condition": [
+          "A549",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 60,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.289322,
+              "sign_accuracy": 0.75,
+              "spearman": 0.666667
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.324107,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.295026,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.30687,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.296862,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "condition": [
+          "A549",
+          "Cobimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 60,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.291047,
+              "sign_accuracy": 0.625,
+              "spearman": 0.214286
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.279962,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.225426,
+              "sign_accuracy": 0.8,
+              "spearman": 0.5
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.234353,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.227241,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "condition": [
+          "A549",
+          "Erlotinib",
+          0.5
+        ],
+        "n_saved_predictions": 60,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.222896,
+              "sign_accuracy": 0.75,
+              "spearman": 0.714286
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.27083,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.268249,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.290775,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.274263,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "condition": [
+          "A549",
+          "Trametinib",
+          0.5
+        ],
+        "n_saved_predictions": 60,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.410489,
+              "sign_accuracy": 0.75,
+              "spearman": 0.452381
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.448354,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.347551,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.357733,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.347725,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.068486,
+              "sign_accuracy": 0.75,
+              "spearman": 0.809524
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.129671,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.09385,
+              "sign_accuracy": 0.8,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.125487,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.108499,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.28239,
+              "sign_accuracy": 0.75,
+              "spearman": 0.666667
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.324107,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.290658,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.30687,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.296862,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Decitabine",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.445104,
+              "sign_accuracy": 0.375,
+              "spearman": 0.52381
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.479216,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.326715,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.335053,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.325521,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Erlotinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.218263,
+              "sign_accuracy": 0.75,
+              "spearman": 0.714286
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.27083,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.2611,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.290775,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.274263,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Osimertinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.257005,
+              "sign_accuracy": 0.875,
+              "spearman": 0.380952
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.308875,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.215245,
+              "sign_accuracy": 0.8,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.241853,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.228865,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.070632,
+              "sign_accuracy": 0.875,
+              "spearman": 0.785714
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.129671,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.094852,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.125487,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.108499,
+              "sign_accuracy": 1,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.281167,
+              "sign_accuracy": 0.75,
+              "spearman": 0.666667
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.324107,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.29384,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.30687,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.296862,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Decitabine",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.450484,
+              "sign_accuracy": 0.375,
+              "spearman": 0.52381
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.479216,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.327376,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.335053,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.325521,
+              "sign_accuracy": 0.4,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Erlotinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.220759,
+              "sign_accuracy": 0.75,
+              "spearman": 0.714286
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.27083,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.263285,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.290775,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.274263,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Panobinostat",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 8,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 8,
+              "mae_ln": 0.886218,
+              "sign_accuracy": 0.25,
+              "spearman": 0.119048
+            },
+            "zero": {
+              "n": 8,
+              "mae_ln": 0.86802,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.850073,
+              "sign_accuracy": 0.4,
+              "spearman": 0.7
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.863925,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.873457,
+              "sign_accuracy": 0.6,
+              "spearman": 0.7
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.075185,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.790909
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.098929,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.063466,
+              "sign_accuracy": 0.6,
+              "spearman": 0.9
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.090926,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.078842,
+              "sign_accuracy": 0.8,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.31687,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.081818
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.359175,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.253104,
+              "sign_accuracy": 0.8,
+              "spearman": -0.5
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.311974,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.301966,
+              "sign_accuracy": 0.6,
+              "spearman": 0.1
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Decitabine",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.455698,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.454506,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.347495,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.305341,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.295333,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Erlotinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.255998,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.345455
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.274539,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.199649,
+              "sign_accuracy": 0.4,
+              "spearman": 0.5
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.232456,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.222372,
+              "sign_accuracy": 0.6,
+              "spearman": 0.5
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Panobinostat",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 1.05202,
+              "sign_accuracy": 0.363636,
+              "spearman": 0.109091
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 1.048274,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.894323,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.909334,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.918866,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Trametinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.346254,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.590909
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.388652,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.168483,
+              "sign_accuracy": 0.6,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.201031,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.191499,
+              "sign_accuracy": 0.4,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "condition": [
+          "HT29",
+          "Afatinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.18601,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.172727
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.22165,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.147557,
+              "sign_accuracy": 0.6,
+              "spearman": 0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.166958,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.14997,
+              "sign_accuracy": 1,
+              "spearman": 0.8
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "condition": [
+          "HT29",
+          "Binimetinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.400899,
+              "sign_accuracy": 0.727273,
+              "spearman": 0.209091
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.448321,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.404139,
+              "sign_accuracy": 1,
+              "spearman": 0.1
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.45517,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.445162,
+              "sign_accuracy": 0.6,
+              "spearman": -0.3
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "condition": [
+          "HT29",
+          "Trametinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 11,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "GPNMB",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C",
+              "HSPA5",
+              "IRF1",
+              "MYC",
+              "PPP1R15A",
+              "STAT1"
+            ],
+            "raw": {
+              "n": 11,
+              "mae_ln": 0.384759,
+              "sign_accuracy": 0.636364,
+              "spearman": 0.554545
+            },
+            "zero": {
+              "n": 11,
+              "mae_ln": 0.448124,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "HLA-C"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.334853,
+              "sign_accuracy": 0.6,
+              "spearman": 0.7
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.394184,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 5,
+              "mae_ln": 0.384652,
+              "sign_accuracy": 0.4,
+              "spearman": 0.1
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round7_cdk46_braf_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Encorafenib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 1.311244,
+              "sign_accuracy": 0.4,
+              "spearman": -0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 1.272078,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 1.125409,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 1.116158,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 1.128418,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round7_cdk46_braf_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Encorafenib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.737747,
+              "sign_accuracy": 0,
+              "spearman": -0.7
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.653873,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.621446,
+              "sign_accuracy": 0,
+              "spearman": -0.8
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.562853,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.575708,
+              "sign_accuracy": 0.25,
+              "spearman": -0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "9-ING-41",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.508289,
+              "sign_accuracy": 0.6,
+              "spearman": 0.0
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.541542,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.616126,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.625375,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.613115,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "GSK1059615",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.489597,
+              "sign_accuracy": 0.6,
+              "spearman": 0.0
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.532587,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.590096,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.601028,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.588768,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Ipatasertib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.686602,
+              "sign_accuracy": 0.4,
+              "spearman": -0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.661512,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.653231,
+              "sign_accuracy": 0.5,
+              "spearman": -0.2
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.665491,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.653231,
+              "sign_accuracy": 0.5,
+              "spearman": -0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "Tofacitinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.616035,
+              "sign_accuracy": 0.4,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.637113,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.738177,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.717719,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.730574,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "A549",
+          "ULK-101",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.369559,
+              "sign_accuracy": 0.6,
+              "spearman": 0.2
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.416263,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.425522,
+              "sign_accuracy": 0.5,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.435938,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.423678,
+              "sign_accuracy": 0.5,
+              "spearman": 0.8
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "9-ING-41",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.690153,
+              "sign_accuracy": 0.6,
+              "spearman": 0.0
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.735235,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.858969,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.86458,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.85232,
+              "sign_accuracy": 0.5,
+              "spearman": 0.4
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Ipatasertib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.579774,
+              "sign_accuracy": 0.4,
+              "spearman": -0.3
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.551496,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.491681,
+              "sign_accuracy": 0.5,
+              "spearman": -0.2
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.496328,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.484068,
+              "sign_accuracy": 0.5,
+              "spearman": -0.2
+            }
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "condition": [
+          "COLO205",
+          "Tofacitinib",
+          0.5
+        ],
+        "n_saved_predictions": 30,
+        "n_measured_genes": 5,
+        "metrics": {
+          "all_measured": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B",
+              "PPP1R15A"
+            ],
+            "raw": {
+              "n": 5,
+              "mae_ln": 0.541761,
+              "sign_accuracy": 0.4,
+              "spearman": 0.8
+            },
+            "zero": {
+              "n": 5,
+              "mae_ln": 0.503946,
+              "sign_accuracy": 0,
+              "spearman": null
+            }
+          },
+          "mean_delta_shared": {
+            "genes": [
+              "B2M",
+              "CD274",
+              "HLA-A",
+              "HLA-B"
+            ],
+            "raw": {
+              "n": 4,
+              "mae_ln": 0.651083,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            },
+            "zero": {
+              "n": 4,
+              "mae_ln": 0.596297,
+              "sign_accuracy": 0,
+              "spearman": null
+            },
+            "mean_delta_global": {
+              "n": 4,
+              "mae_ln": 0.609152,
+              "sign_accuracy": 0.25,
+              "spearman": 0.6
+            }
+          }
+        }
+      }
+    ],
+    "across_drug_within_line_round_and_gene": [
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.304272,
+            "sign_accuracy": 0.5,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.355447,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.355447,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.930692,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.930692,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.930692,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.194168,
+            "sign_accuracy": 0.5,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.218385,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.218385,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.32153,
+            "sign_accuracy": 1,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.377356,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.377356,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.432338,
+            "sign_accuracy": 1,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.631089,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.573409,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.278644,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.278644,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.278644,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.090224,
+            "sign_accuracy": 1,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.145793,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.137173,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.715738,
+            "sign_accuracy": 0,
+            "spearman": -1.0
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.701297,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.717367,
+            "sign_accuracy": 0,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round10_pseudobulk_revalidation_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 2,
+            "mae_ln": 0.367803,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "zero": {
+            "n": 2,
+            "mae_ln": 0.366561,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 2,
+            "mae_ln": 0.367941,
+            "sign_accuracy": 0,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "cell_line": "A549",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 9,
+            "mae_ln": 0.301284,
+            "sign_accuracy": 0.777778,
+            "spearman": 0.491596
+          },
+          "zero": {
+            "n": 9,
+            "mae_ln": 0.359512,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 9,
+            "mae_ln": 0.327468,
+            "sign_accuracy": 0.777778,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "cell_line": "A549",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 9,
+            "mae_ln": 0.591371,
+            "sign_accuracy": 0.777778,
+            "spearman": null
+          },
+          "zero": {
+            "n": 9,
+            "mae_ln": 0.592032,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 9,
+            "mae_ln": 0.591371,
+            "sign_accuracy": 0.777778,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "cell_line": "A549",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 9,
+            "mae_ln": 0.203006,
+            "sign_accuracy": 0.555556,
+            "spearman": 0.0
+          },
+          "zero": {
+            "n": 9,
+            "mae_ln": 0.204201,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 9,
+            "mae_ln": 0.203243,
+            "sign_accuracy": 0.555556,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "cell_line": "A549",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 9,
+            "mae_ln": 0.334993,
+            "sign_accuracy": 0.555556,
+            "spearman": 0.564384
+          },
+          "zero": {
+            "n": 9,
+            "mae_ln": 0.344217,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 9,
+            "mae_ln": 0.342431,
+            "sign_accuracy": 0.555556,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_a",
+        "cell_line": "A549",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 8,
+            "mae_ln": 0.30872,
+            "sign_accuracy": 0.625,
+            "spearman": 0.077935
+          },
+          "zero": {
+            "n": 8,
+            "mae_ln": 0.312583,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 8,
+            "mae_ln": 0.312583,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "cell_line": "A549",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.300236,
+            "sign_accuracy": 1,
+            "spearman": -0.7
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.373495,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.315815,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "cell_line": "A549",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.340647,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.341361,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.340647,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "cell_line": "A549",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.175222,
+            "sign_accuracy": 1,
+            "spearman": 0.894427
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.183005,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.177833,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "cell_line": "A549",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.161052,
+            "sign_accuracy": 0.4,
+            "spearman": 0.223607
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.157053,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.160267,
+            "sign_accuracy": 0.4,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round1_a549_results.json",
+        "regime": "stage_b",
+        "cell_line": "A549",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.259491,
+            "sign_accuracy": 0.6,
+            "spearman": 0.707107
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.260304,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.260028,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.220115,
+            "sign_accuracy": 1,
+            "spearman": -0.3
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.317073,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.259393,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.38396,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.384198,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.38396,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.176803,
+            "sign_accuracy": 0.6,
+            "spearman": -0.051299
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.179123,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.173951,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.184052,
+            "sign_accuracy": 0.6,
+            "spearman": -0.564288
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.182409,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.179195,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round2_dose_lovo_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.222638,
+            "sign_accuracy": 0.6,
+            "spearman": 0.894427
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.237237,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.237513,
+            "sign_accuracy": 0.4,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.315834,
+            "sign_accuracy": 0.8,
+            "spearman": 0.051299
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.369628,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.33502,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.548984,
+            "sign_accuracy": 0.4,
+            "spearman": -0.707107
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.548917,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.548679,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.257462,
+            "sign_accuracy": 0.8,
+            "spearman": 0.051299
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.268692,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.26352,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.340481,
+            "sign_accuracy": 0.6,
+            "spearman": 0.0
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.365108,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.361894,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round3_ifng_factorial_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.366665,
+            "sign_accuracy": 0.6,
+            "spearman": 0.223607
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.369766,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.36949,
+            "sign_accuracy": 0.6,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 6,
+            "mae_ln": 0.371281,
+            "sign_accuracy": 0.833333,
+            "spearman": -0.028571
+          },
+          "zero": {
+            "n": 6,
+            "mae_ln": 0.441636,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 6,
+            "mae_ln": 0.403183,
+            "sign_accuracy": 0.833333,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 6,
+            "mae_ln": 0.330546,
+            "sign_accuracy": 0.5,
+            "spearman": 0.169031
+          },
+          "zero": {
+            "n": 6,
+            "mae_ln": 0.330055,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 6,
+            "mae_ln": 0.330055,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 6,
+            "mae_ln": 0.293594,
+            "sign_accuracy": 0.833333,
+            "spearman": 0.085714
+          },
+          "zero": {
+            "n": 6,
+            "mae_ln": 0.337542,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 6,
+            "mae_ln": 0.331795,
+            "sign_accuracy": 0.833333,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 6,
+            "mae_ln": 0.344678,
+            "sign_accuracy": 0.333333,
+            "spearman": -0.257143
+          },
+          "zero": {
+            "n": 6,
+            "mae_ln": 0.323371,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 6,
+            "mae_ln": 0.332418,
+            "sign_accuracy": 0.333333,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round4_colo205_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 6,
+            "mae_ln": 0.265336,
+            "sign_accuracy": 0.5,
+            "spearman": 0.257143
+          },
+          "zero": {
+            "n": 6,
+            "mae_ln": 0.276615,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 6,
+            "mae_ln": 0.276615,
+            "sign_accuracy": 0.5,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.320839,
+            "sign_accuracy": 1,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.496678,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.438998,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.25853,
+            "sign_accuracy": 0.666667,
+            "spearman": 0.866025
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.25894,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.258543,
+            "sign_accuracy": 0.666667,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.107523,
+            "sign_accuracy": 1,
+            "spearman": 1.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.136655,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.128035,
+            "sign_accuracy": 1,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.471721,
+            "sign_accuracy": 0.666667,
+            "spearman": 0.5
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.483177,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.488534,
+            "sign_accuracy": 0.333333,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round6_ht29_results.json",
+        "regime": "",
+        "cell_line": "HT29",
+        "gene": "HLA-C",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.318967,
+            "sign_accuracy": 0.333333,
+            "spearman": -1.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.318402,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.318862,
+            "sign_accuracy": 0.333333,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.743821,
+            "sign_accuracy": 0.8,
+            "spearman": -0.615587
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.769075,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.734467,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.564511,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.563321,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.564511,
+            "sign_accuracy": 0,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.409087,
+            "sign_accuracy": 0.8,
+            "spearman": 0.894427
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.414516,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.409344,
+            "sign_accuracy": 0.8,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "A549",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 5,
+            "mae_ln": 0.701102,
+            "sign_accuracy": 0.2,
+            "spearman": -0.3
+          },
+          "zero": {
+            "n": 5,
+            "mae_ln": 0.689529,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 5,
+            "mae_ln": 0.699171,
+            "sign_accuracy": 0.2,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "B2M",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.526329,
+            "sign_accuracy": 0.666667,
+            "spearman": -0.5
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.546246,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.52702,
+            "sign_accuracy": 0.666667,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "CD274",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 1.029761,
+            "sign_accuracy": 0,
+            "spearman": 0.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 1.028584,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 1.029774,
+            "sign_accuracy": 0,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-A",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.430605,
+            "sign_accuracy": 0.666667,
+            "spearman": -1.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.41508,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.412206,
+            "sign_accuracy": 0.666667,
+            "spearman": null
+          }
+        }
+      },
+      {
+        "source_file": "round9_tahoe_superstars_results.json",
+        "regime": "",
+        "cell_line": "COLO205",
+        "gene": "HLA-B",
+        "metrics": {
+          "raw": {
+            "n": 3,
+            "mae_ln": 0.682283,
+            "sign_accuracy": 0.333333,
+            "spearman": -1.0
+          },
+          "zero": {
+            "n": 3,
+            "mae_ln": 0.619697,
+            "sign_accuracy": 0,
+            "spearman": null
+          },
+          "mean_delta_global": {
+            "n": 3,
+            "mae_ln": 0.625053,
+            "sign_accuracy": 0.333333,
+            "spearman": null
+          }
         }
       }
     ]

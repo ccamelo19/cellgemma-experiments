@@ -1,0 +1,208 @@
+{
+  "by_group": [
+    {
+      "arm": "OVA",
+      "mean_mae_log1p": 0.08922089,
+      "n_samples": 2,
+      "population": "CD8",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "mean_mae_log1p": 0.10795415,
+      "n_samples": 2,
+      "population": "CD8",
+      "time_hours": 12
+    },
+    {
+      "arm": "WT",
+      "mean_mae_log1p": 0.09328338,
+      "n_samples": 2,
+      "population": "CD8",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "mean_mae_log1p": 0.10690558,
+      "n_samples": 2,
+      "population": "CD8",
+      "time_hours": 12
+    },
+    {
+      "arm": "OVA",
+      "mean_mae_log1p": 0.09199018,
+      "n_samples": 2,
+      "population": "melanoma",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "mean_mae_log1p": 0.10032288,
+      "n_samples": 2,
+      "population": "melanoma",
+      "time_hours": 12
+    },
+    {
+      "arm": "WT",
+      "mean_mae_log1p": 0.0800252,
+      "n_samples": 2,
+      "population": "melanoma",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "mean_mae_log1p": 0.08109144,
+      "n_samples": 2,
+      "population": "melanoma",
+      "time_hours": 12
+    }
+  ],
+  "by_sample": [
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.07846324,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218773",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.08158716,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218774",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.09191282,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218775",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.09206754,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218776",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.0927479,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218777",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.09381887,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218778",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.08970427,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218779",
+      "time_hours": 6
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.08873752,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218780",
+      "time_hours": 6
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.08071886,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218781",
+      "time_hours": 12
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.08146401,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218782",
+      "time_hours": 12
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.10115154,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218783",
+      "time_hours": 12
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.09949421,
+      "measured_genes": 35976,
+      "population": "melanoma",
+      "sample_id": "GSM8218784",
+      "time_hours": 12
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.10724586,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218785",
+      "time_hours": 12
+    },
+    {
+      "arm": "WT",
+      "genes": 35976,
+      "mae_log1p": 0.10656529,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218786",
+      "time_hours": 12
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.10870533,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218787",
+      "time_hours": 12
+    },
+    {
+      "arm": "OVA",
+      "genes": 35976,
+      "mae_log1p": 0.10720298,
+      "measured_genes": 35976,
+      "population": "CD8",
+      "sample_id": "GSM8218788",
+      "time_hours": 12
+    }
+  ],
+  "outcome_sha256": "0eb7c3b68b487959d612eda0892317eebde25e6c55b14e7c1fa20f706a6020e5",
+  "prediction_sha256": "bc87a36305461114761d217f1b2eadc039556e8780f2415c378a8f266caa08a4"
+}

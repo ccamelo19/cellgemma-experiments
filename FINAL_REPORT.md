@@ -9,13 +9,21 @@
 
 ---
 
+## CPU re-audit
+
+See [the audit and replay handoff](docs/AUDIT_AND_REPLAY.md) for stop-status evidence,
+matched completed-output sensitivity, and decoder baselines. The tumor comparisons
+below use ten pseudobulk inputs assembled from two to three wells on one plate per
+line. The direct CD8 comparisons use ten inputs from one donor. P-values and
+q-values quantify variation across model inputs in this audit.
+
 ## Executive Summary
 
 1. **Pan-Cancer `Drug + IFN-γ` Factorial on Matched 20-Cell Pseudobulks (Unified MHC-I Score Excluding `GPNMB`, `n = 10` PB20 Controls, `df = 9`):**
-   - Testing only `Combo > IFNG_alone` is insufficient for synergy; testing **Highest Single Agent (`HSA`: `Combo > max(Drug, IFNG)`)** and the **log-additive / Bliss interaction (`C - D - I > 0`)** across all `9` tumor lines (`7` organ lineages) shows:
+   - Testing only `Combo > IFNG_alone` is insufficient for synergy; testing **Highest Single Agent (`HSA`: `Combo > max(Drug, IFNG)`)** and the **score-scale interaction (`C - D - I > 0`)** across all `9` tumor lines (`7` organ lineages) shows:
      - **`6 / 9` unique lines (`7 / 10` combos) pass HSA (`p < 0.05`, BH-FDR `q <= 0.026`):** `A549`, `LoVo`, `HT-29`, `Hs 766T`, `SNU-423`, and `KATO III`.
-     - **Only `2 / 9` lines show nominal super-additive synergy (`C - D - I > 0, p < 0.05`), and only `1 / 9` survives BH-FDR `q < 0.05`:** **`A549 Combo_Afatinib+IFNG` (`t = +4.06, p = 0.0029, q = 0.029`)** and unbenchmarked `87%`-truncated **`KATO III Combo_Binimetinib+IFNG` (`t = +2.55, p = 0.031, q = 0.138`)**.
-     - **`COLO 205 Combo_Binimetinib+IFNG` (`+0.423`) is lower than `Binimetinib` alone (`+0.453`, `t = -0.39`) and nominally sub-additive/antagonistic (`C - D - I = -0.197, t = -2.34, p = 0.044, q = 0.138`).**
+     - **Only `2 / 9` lines show nominal positive score-scale interactions (`C - D - I > 0, p < 0.05`), and only `1 / 9` survives BH-FDR `q < 0.05`:** **`A549 Combo_Afatinib+IFNG` (`t = +4.06, p = 0.0029, q = 0.029`)** and unbenchmarked `87%`-truncated **`KATO III Combo_Binimetinib+IFNG` (`t = +2.55, p = 0.031, q = 0.138`)**.
+     - **`COLO 205 Combo_Binimetinib+IFNG` (`+0.423`) is lower than `Binimetinib` alone (`+0.453`, `t = -0.39`) and has a nominal negative score interaction (`C - D - I = -0.197, t = -2.34, p = 0.044, q = 0.138`).**
      - **`LOX-IMVI Combo_Trametinib+IFNG` fails HSA vs. `Trametinib` alone (`t = +1.53, p = 0.160`), and `HS-578T` fails both `vs IFNG` (`t = +0.82`) and `HSA` (`t = +0.10`).**
    - *(Caveats: All `Drug + IFN-γ` prompts are OOD for `tahoe`; `SNU-423`, `KATO III`, and `HS-578T` are absent from `Tahoe-100M`'s 3-line DE split and ran under `87%–100%` truncation; `Hs 766T` collapsed from `+0.558` at `4096` tokens to `+0.055` at `8192` tokens; `10` PB20 controls come from `2–3` DMSO wells on one plate — pseudoreplicated.)*
 2. **Experimental `Tahoe-100M` Ground-Truth Audit (`379` Drugs) Exposes Severe Single-Drug Ranking & Calibration Failures:**
@@ -45,20 +53,20 @@ To eliminate the biological error of including immunosuppressive `GPNMB` positiv
 
 ![Round 10 Pseudobulk Audit and K562 Round 6 Epistasis](figures/fig8_pseudobulk_revalidation_and_k562_r6.png)
 
-| Tumor Line (Organ / Driver) | Combo (`0.5 µM`) | `C` / `D` / `I` | `C - I` (`t`, `p`) | `C - D` (`t`, `p`) | **HSA `C - max(D,I)`** (`t`, `p`, `q`) | **Bliss `C - D - I`** (`t`, `p`, `q`) | `PPP1R15A` (`mlen`, `Tr%`) | Verdict |
+| Tumor Line (Organ / Driver) | Combo (`0.5 µM`) | `C` / `D` / `I` | `C - I` (`t`, `p`) | `C - D` (`t`, `p`) | **HSA `C - max(D,I)`** (`t`, `p`, `q`) | **Score interaction `C - D - I`** (`t`, `p`, `q`) | `PPP1R15A` (`mlen`, `Tr%`) | Verdict |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **A549** (Lung NSCLC) | `Afatinib+IFNG` (R3) | `+0.199` / `+0.076` / `+0.031` | `+0.167` (`+7.20`, `<0.001`) | `+0.122` (`+5.10`, `0.001`) | **`+0.110` (`+5.17`, `0.0006`, `q=0.006`)** | **`+0.091` (`+4.06`, `0.0029`, `q=0.029`)** | `0.155` (`8192`, `0%*`) | **Super-additive synergy** |
-| **A549** (Lung NSCLC) | `Binimetinib+IFNG` (R3) | `+0.156` / `+0.063` / `+0.031` | `+0.125` (`+6.22`, `<0.001`) | `+0.093` (`+3.61`, `0.006`) | `+0.070` (`+3.26`, `0.0099`, `q=0.020`) | `+0.062` (`+2.14`, `0.061`, NS) | `0.245` (`8192`, `0%*`) | HSA-positive / additive |
-| **KATO III** (Gastric) | `Binimetinib+IFNG` (R11) | `+0.850` / `+0.483` / `+0.115` | `+0.735` (`+10.99`, `<0.001`) | `+0.367` (`+4.34`, `0.002`) | `+0.347` (`+4.21`, `0.0023`, `q=0.007`) | `+0.252` (`+2.55`, `0.031`, `q=0.138`) | `0.140` (`12288`, `87%`) | Nominal synergy (unbenchmarked) |
+| **A549** (Lung NSCLC) | `Afatinib+IFNG` (R3) | `+0.199` / `+0.076` / `+0.031` | `+0.167` (`+7.20`, `<0.001`) | `+0.122` (`+5.10`, `0.001`) | **`+0.110` (`+5.17`, `0.0006`, `q=0.006`)** | **`+0.091` (`+4.06`, `0.0029`, `q=0.029`)** | `0.155` (`8192`, unknown*) | **Positive score-scale interaction** |
+| **A549** (Lung NSCLC) | `Binimetinib+IFNG` (R3) | `+0.156` / `+0.063` / `+0.031` | `+0.125` (`+6.22`, `<0.001`) | `+0.093` (`+3.61`, `0.006`) | `+0.070` (`+3.26`, `0.0099`, `q=0.020`) | `+0.062` (`+2.14`, `0.061`, NS) | `0.245` (`8192`, unknown*) | HSA-positive |
+| **KATO III** (Gastric) | `Binimetinib+IFNG` (R11) | `+0.850` / `+0.483` / `+0.115` | `+0.735` (`+10.99`, `<0.001`) | `+0.367` (`+4.34`, `0.002`) | `+0.347` (`+4.21`, `0.0023`, `q=0.007`) | `+0.252` (`+2.55`, `0.031`, `q=0.138`) | `0.140` (`12288`, `87%`) | Nominal positive interaction (unbenchmarked) |
 | **SNU-423** (Liver HCC) | `Binimetinib+IFNG` (R11) | `+0.998` / `+0.654` / `+0.136` | `+0.862` (`+13.70`, `<0.001`) | `+0.344` (`+4.12`, `0.003`) | `+0.344` (`+4.12`, `0.0026`, `q=0.007`) | `+0.209` (`+2.06`, `0.069`, NS) | `0.135` (`12288`, `100%`) | HSA-positive (unbenchmarked) |
-| **LoVo** (KRAS Colon) | `Binimetinib+IFNG` (R3) | `+0.428` / `+0.167` / `+0.220` | `+0.208` (`+4.77`, `0.001`) | `+0.261` (`+7.89`, `<0.001`) | `+0.190` (`+4.58`, `0.0013`, `q=0.007`) | `+0.041` (`+0.98`, `0.354`, NS) | `0.173` (`8192`, `0%*`) | HSA-positive / additive |
+| **LoVo** (KRAS Colon) | `Binimetinib+IFNG` (R3) | `+0.428` / `+0.167` / `+0.220` | `+0.208` (`+4.77`, `0.001`) | `+0.261` (`+7.89`, `<0.001`) | `+0.190` (`+4.58`, `0.0013`, `q=0.007`) | `+0.041` (`+0.98`, `0.354`, NS) | `0.173` (`8192`, unknown*) | HSA-positive |
 | **Hs 766T** (PDAC) | `Binimetinib+IFNG` (R10) | `+0.558` / `+0.235` / `+0.117` | `+0.441` (`+5.83`, `<0.001`) | `+0.324` (`+3.46`, `0.007`) | `+0.274` (`+3.04`, `0.0140`, `q=0.023`) | `+0.206` (`+1.73`, `0.117`, NS) | `0.237` (`8192`, `93%`) | HSA-positive (collapses at `8192` tok) |
-| **HT-29** (BRAF Colon) | `Binimetinib+IFNG` (R10) | `+0.357` / `+0.183` / `+0.152` | `+0.205` (`+4.26`, `0.002`) | `+0.174` (`+5.49`, `<0.001`) | `+0.115` (`+2.87`, `0.0184`, `q=0.026`) | `+0.022` (`+0.64`, `0.539`, NS) | `0.204` (`8192`, `90%`) | HSA-positive / additive |
+| **HT-29** (BRAF Colon) | `Binimetinib+IFNG` (R10) | `+0.357` / `+0.183` / `+0.152` | `+0.205` (`+4.26`, `0.002`) | `+0.174` (`+5.49`, `<0.001`) | `+0.115` (`+2.87`, `0.0184`, `q=0.026`) | `+0.022` (`+0.64`, `0.539`, NS) | `0.204` (`8192`, `90%`) | HSA-positive |
 | **LOX-IMVI** (Melanoma) | `Trametinib+IFNG` (R10) | `+0.273` / `+0.210` / `+0.056` | `+0.217` (`+6.56`, `<0.001`) | `+0.063` (`+1.53`, `0.160`) | `+0.063` (`+1.53`, `0.160`, NS) | `+0.007` (`+0.18`, `0.864`, NS) | `0.226` (`8192`, `77%`) | **Fails HSA vs. Drug alone** |
-| **COLO 205** (BRAF Colon) | `Binimetinib+IFNG` (R10) | `+0.423` / `+0.453` / `+0.166` | `+0.257` (`+4.56`, `0.001`) | **`-0.030` (`-0.39`, `0.705`)** | **`-0.030` (`-0.39`, `0.705`, NS)** | **`-0.197` (`-2.34`, `0.044`, `q=0.138`)** | `0.194` (`8192`, `77%`) | **Sub-additive / antagonistic** |
+| **COLO 205** (BRAF Colon) | `Binimetinib+IFNG` (R10) | `+0.423` / `+0.453` / `+0.166` | `+0.257` (`+4.56`, `0.001`) | **`-0.030` (`-0.39`, `0.705`)** | **`-0.030` (`-0.39`, `0.705`, NS)** | **`-0.197` (`-2.34`, `0.044`, `q=0.138`)** | `0.194` (`8192`, `77%`) | **Negative score interaction** |
 | **HS-578T** (Breast TNBC) | `Binimetinib+IFNG` (R11) | `+0.236` / `+0.027` / `+0.189` | `+0.048` (`+0.82`, `0.436`) | `+0.210` (`+2.44`, `0.038`) | `+0.007` (`+0.10`, `0.919`, NS) | `+0.021` (`+0.28`, `0.789`, NS) | `0.191` (`12288`, `90%`) | **Fails HSA (NS)** |
 
-*\*Round 3 reported `0%` truncation only due to the `max_model_len = 8192` bug (`gen_tokens >= 4096` check missed `finish_reason = "length"` hits at `3,344–4,059` tokens; `99.3%` of `LoVo` and `53.3%` of `A549` exceeded `3,000` tokens). Round 10 also ran at `max_model_len = 8192` (with `finish_reason` checked), whereas Round 11 ran at `max_model_len = 12288`.*
+*\*Round 3 stored a token-cap heuristic and omitted the engine stop reason. All three Round 3 combinations in this table have unknown truncation status for all 30 runs. Rounds 10–11 retain documented engine-based flags.*
 
 *Round 12 (`8192`-Token Audit, `240` jobs):* Extending `max_tokens = 8192` (`max_model_len = 12288`) confirmed non-terminating runaway generation on `190/240` (`79.2%`) runs (hitting the context ceiling at **`7,288–7,375`** output tokens), while individual clean completions (`n = 50`) spanned **`643–6,607` tokens** (per-arm clean means `1,176–3,821` — several clean completions legitimately exceeded `4,096` tokens). At `8192` tokens, both `HT-29 Combo` (`+0.173` pure MHC-I) and `Hs 766T Combo` (`+0.055`, with clean `n = 4` subset scoring `-0.090`) dropped below `IFNG_alone` (`+0.181`, `+0.161`).
 
