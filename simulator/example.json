@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "initial": [0.15, 0.85],
+  "exchange": [0.04, 0.02],
+  "phases": [
+    {"steps": 12, "pull": 0, "targets": [0, 0]},
+    {"steps": 18, "pull": 0.12, "targets": [0.95, 0.35]},
+    {"steps": 20, "pull": 0.06, "targets": [0.25, 0.5]}
+  ]
+}

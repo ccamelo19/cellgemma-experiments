@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Replay Lab · Synthetic simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#172e30;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:28px 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cad6d2;padding-bottom:16px;font-weight:700;font-size:17px}
+small,.muted{color:#526b69}small{font:600 12px monospace;letter-spacing:.07em}
+h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.04em;line-height:1.12;margin:28px 0 6px}
+h2{font-size:18px;margin:0}p{margin:6px 0 16px}section{background:white;border:1px solid #d6dfdb;border-radius:15px;padding:20px;min-width:0}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+button,.button,input{font:inherit;border:1px solid #bccfc8;background:white;border-radius:7px;padding:7px 10px;color:inherit}
+button,.button{cursor:pointer;font-weight:600;font-size:13px}button:hover,.button:hover{background:#e4f3ea}
+button.primary{background:#135c50;color:white;border-color:#135c50}button.primary:hover{background:#10483f}
+input[type=number]{appearance:textfield;min-width:0;width:100%;font-variant-numeric:tabular-nums;padding:6px 4px}
+label{color:#385350;font-size:13px}input{accent-color:#137766}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+table{table-layout:fixed;border-collapse:collapse;width:100%;margin:8px 0}td,th{text-align:left;padding:3px;font-size:13px}
+th{font-weight:500;color:#526b69}td button{padding:4px 7px}td:last-child,th:last-child{width:30px}
+hr{border:none;border-top:1px solid #dae3df;margin:18px 0}
+#drop{padding:12px 6px;margin-top:14px;border:1px dashed #8bac9e;background:#f6faf8;border-radius:8px;text-align:center;font-size:13px}
+#drop.over{background:#cbf0db}#error{color:#922e21;font-size:14px;margin:8px 0}
+.a{color:#00786e}.b{color:#9241af}.value{display:block;font-size:30px;font-weight:650;letter-spacing:-.03em}
+#chart{width:100%;display:block;margin-top:12px}#cursor{width:100%;margin:12px 0}
+.stat{background:#f4f7f6;border-radius:10px;padding:12px}.stat span{font-size:13px}
+summary{cursor:pointer;font-weight:600}details{margin:18px 0;color:#365450}
+@media(max-width:870px){.grid{grid-template-columns:1fr}section{padding:14px}main{padding:18px 3%}}
+</style>
+<main>
+<header><span>◉ &nbsp;Cell Replay Lab</span><small>OFFLINE / SYNTHETIC</small></header>
+<h1>Two populations, one environment</h1>
+<p class="muted">Explore how two abstract values respond to changing conditions. All units are dimensionless. This demo uses no CellGemma weights or biological measurements.</p>
+<div class="grid">
+<section>
+<div class="row"><h2>Environment</h2><button id="reset">Reset example</button></div>
+<div id="drop">Drop a JSON file here or <button id="open">Browse</button><input type="file" hidden id="file" accept=".json,application/json"></div>
+<form id="editor" novalidate>
+<div class="pair">
+<label>Initial A<input id="a" type="number" min="0" max="1" step="any"></label>
+<label>Initial B<input id="b" type="number" min="0" max="1" step="any"></label>
+<label>A receives from B<input id="ab" type="number" min="0" max="1" step="any"></label>
+<label>B receives from A<input id="ba" type="number" min="0" max="1" step="any"></label>
+</div>
+<hr>
+<div class="row"><h2>Phases</h2><button id="add" type="button">+ Add phase</button></div>
+<table><thead><tr><th>Steps</th><th>Pull</th><th>Target A</th><th>Target B</th><th></th></tr></thead><tbody id="phases"></tbody></table>
+<p class="muted" style="font-size:13px">Pull sets the fraction of the distance each value moves toward its target per step.</p>
+<div class="row"><button class="primary">Run simulation</button><button type="button" id="save">Save JSON</button></div>
+</form>
+<div id="error" role="alert"></div>
+</section>
+<section>
+<div class="row"><h2>Trajectory</h2><button id="export">Export CSV</button></div>
+<p id="status" class="muted" role="status"></p>
+<div id="results">
+<div class="row"><b class="a">● Population A</b><b class="b">● Population B</b><label><input type="checkbox" checked id="control"> Dashed without exchange</label></div>
+<svg id="chart" viewBox="0 0 610 310" role="img" aria-label="Values of A and B by step"></svg>
+<div class="row"><strong id="time"></strong><span class="muted" id="phase"></span></div>
+<input type="range" id="cursor" min="0" aria-label="Inspect step">
+<div class="pair" id="values"></div>
+</div>
+</section>
+</div>
+<details><summary>How the simulation works</summary>
+<p>Each step reads both previous values before updating either. A moves by its exchange fraction times (B − A), plus pull times (target A − A). B follows the same rule with A and B swapped. The dashed lines use the same starting values and phases with both exchange fractions set to zero.</p>
+<p>All fractions, targets and starting values are between 0 and 1. The sum of both exchange fractions and the pull must be at most 1 in every phase. This keeps updates bounded and prevents oscillation of the difference around its equilibrium. The limit is 32 phases and 10,000 steps. Files stay in your browser.</p>
+</details>
+</main>
+<script id="engine">
+"use strict";
+function checkKeys(obj, fields) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj) ||
+      Object.keys(obj).length !== fields.length || !fields.every(k => Object.hasOwn(obj,k)))
+    throw Error("Expected only these fields: " + fields.join(", "));
+}
+function fraction(x) {
+  return typeof x === "number" && x >= 0 && x <= 1;
+}
+function pair(x) {
+  return Array.isArray(x) && x.length === 2 && x.every(fraction);
+}
+function simulate(env) {
+  checkKeys(env, ["version","initial","exchange","phases"]);
+  if (env.version !== 1) throw Error("Expected environment version 1.");
+  if (!pair(env.initial) || !pair(env.exchange))
+    throw Error("Initial values and exchange fractions must be numbers from 0 to 1.");
+  if (!Array.isArray(env.phases) || !env.phases.length || env.phases.length > 32)
+    throw Error("Use 1 to 32 phases.");
+  const [ab,ba] = env.exchange;
+  let total = 0;
+  for (const [i,p] of env.phases.entries()) {
+    checkKeys(p, ["steps","pull","targets"]);
+    if (!Number.isInteger(p.steps) || p.steps <= 0 || (total += p.steps) > 10000)
+      throw Error("Use positive whole steps, up to 10,000 in total.");
+    if (!pair(p.targets) || !fraction(p.pull))
+      throw Error("Phase "+(i+1)+": targets and pull must be numbers from 0 to 1.");
+    if (ab + ba + p.pull > 1)
+      throw Error("Phase "+(i+1)+": exchange fractions plus pull must total at most 1.");
+  }
+  let [a,b] = env.initial, [x,y] = env.initial;
+  const rows = [{step:0,phase:0,a,b,x,y}];
+  for (const [i,{steps,pull,targets:[u,v]}] of env.phases.entries()) {
+    for (let j=0; j<steps; j++) {
+      [a,b] = [a + ab*(b-a) + pull*(u-a), b + ba*(a-b) + pull*(v-b)];
+      x += pull*(u-x);
+      y += pull*(v-y);
+      rows.push({step:rows.length,phase:i+1,a,b,x,y});
+    }
+  }
+  return rows;
+}
+</script>
+<script type="application/json" id="example">
+{
+  "version": 1,
+  "initial": [0.15, 0.85],
+  "exchange": [0.04, 0.02],
+  "phases": [
+    {"steps": 12, "pull": 0, "targets": [0, 0]},
+    {"steps": 18, "pull": 0.12, "targets": [0.95, 0.35]},
+    {"steps": 20, "pull": 0.06, "targets": [0.25, 0.5]}
+  ]
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let rows = [], env;
+function invalidate() {
+  $("error").textContent = "";
+  $("status").textContent = "Settings changed. Run again to see results.";
+  $("results").hidden = true;
+  $("export").disabled = true;
+}
+function addPhase(p) {
+  const row = $("phases").insertRow();
+  [p.steps,p.pull,...p.targets].forEach((v,i)=>{
+    const input = document.createElement("input");
+    input.type = "number";
+    input.step = i ? "any" : "1";
+    input.min = i ? 0 : 1;
+    input.max = i ? 1 : 10000;
+    input.value = v;
+    input.setAttribute("aria-label", ["Steps","Pull","Target A","Target B"][i]);
+    row.insertCell().append(input);
+  });
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "×";
+  remove.setAttribute("aria-label","Remove phase");
+  remove.onclick = ()=>{row.remove(); invalidate()};
+  row.insertCell().append(remove);
+}
+function settings() {
+  return {version:1, initial:[$("a").valueAsNumber,$("b").valueAsNumber],
+    exchange:[$("ab").valueAsNumber,$("ba").valueAsNumber],
+    phases:Array.from($("phases").rows, row=>{
+      const [steps,pull,...targets] = Array.from(row.querySelectorAll("input"), n=>n.valueAsNumber);
+      return {steps,pull,targets};
+    })};
+}
+function draw() {
+  const n = rows.length-1, X = t=>45+545*t/n, Y = v=>269-235*v;
+  let svg = "";
+  let start = 0;
+  env.phases.forEach(({steps},i)=>{
+    const w = X(start+steps)-X(start);
+    svg += '<rect x="'+X(start)+'" y="30" width="'+w+'" height="239" fill="'+(i%2?"#edf3f0":"#f9faf9")+'"/>';
+    if (w>60) svg += '<text x="'+(X(start)+w/2)+'" y="20">Phase '+(i+1)+'</text>';
+    start += steps;
+  });
+  for (let j=0; j<=4; j++) {
+    const y = Y(j/4);
+    svg += '<path d="M45 '+y+'H590" stroke="#d1ded8"/><text x="20" y="'+(y+4)+'">'+j/4+'</text>';
+  }
+  for (let i=0; i<=Math.min(n,5); i++) {
+    const step = Math.round(n*i/Math.min(n,5));
+    svg += '<text x="'+X(step)+'" y="294">'+step+'</text>';
+  }
+  for (const k of ($("control").checked ? "xyab" : "ab")) {
+    const points = rows.map(r=>X(r.step).toFixed(2)+","+Y(r[k]).toFixed(2)).join(" ");
+    const style = "xy".includes(k) ? 'stroke-dasharray="6 5" opacity=".6" stroke-width="2"' : 'stroke-width="3"';
+    svg += '<polyline fill="none" stroke="'+("ax".includes(k)?"#00786e":"#9241af")+'" '+style+' points="'+points+'"/>';
+  }
+  $("chart").innerHTML = '<g fill="#526b69" font-size="13" text-anchor="middle">'+svg+'</g><path id="marker" stroke="#314f49" stroke-dasharray="2 3"/>';
+  inspectStep();
+}
+function inspectStep() {
+  const r = rows[+$("cursor").value];
+  $("marker").setAttribute("d","M"+(45+545*r.step/(rows.length-1))+" 30V269");
+  $("time").textContent = "Step "+r.step+" / "+(rows.length-1);
+  $("phase").textContent = r.phase ? "Phase "+r.phase : "Initial values";
+  $("values").innerHTML = ["a","b"].map((k,i)=>{
+    const baseline = i ? r.y : r.x;
+    return '<div class="stat"><strong class="'+k+'">'+k.toUpperCase()+'</strong><b class="value">'+
+      r[k].toFixed(4)+'</b><span>Without exchange '+baseline.toFixed(4)+'<br>Difference '+
+      (r[k]-baseline).toFixed(4)+'</span></div>';
+  }).join("");
+}
+function run(data, load=false) {
+  const result = simulate(data);
+  if (load) {
+    ["a","b","ab","ba"].forEach((id,i)=>$(id).value=[...data.initial,...data.exchange][i]);
+    $("phases").replaceChildren();
+    data.phases.forEach(addPhase);
+  }
+  env = data;
+  rows = result;
+  $("cursor").max = rows.length-1;
+  $("cursor").value = rows.length-1;
+  $("status").textContent = "Synthetic run · "+env.phases.length+" phases · "+(rows.length-1)+" steps";
+  $("results").hidden = false;
+  $("export").disabled = false;
+  $("error").textContent = "";
+  draw();
+}
+function download(filename, content, type) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([content],{type}));
+  link.download = filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function attempt(action) {
+  try {action()} catch (e) { $("error").textContent = e.message }
+}
+async function readFile(file) {
+  if (!file) return;
+  try {
+    if (file.size>65536) throw Error("Use a JSON file smaller than 64 KiB.");
+    run(JSON.parse(await file.text()),true);
+  } catch (e) { $("error").textContent = "File not loaded. "+e.message }
+}
+$("editor").oninput = invalidate;
+$("editor").onsubmit = e=>{e.preventDefault(); attempt(()=>run(settings()))};
+$("add").onclick = ()=>{addPhase({steps:10,pull:0,targets:[0.5,0.5]}); invalidate()};
+$("cursor").oninput = inspectStep;
+$("control").onchange = draw;
+$("open").onclick = ()=>$("file").click();
+$("file").onchange = e=>{readFile(e.target.files[0]); e.target.value=""};
+$("drop").ondragover = e=>{e.preventDefault(); $("drop").classList.add("over")};
+$("drop").ondragleave = ()=>$("drop").classList.remove("over");
+$("drop").ondrop = e=>{e.preventDefault(); $("drop").classList.remove("over"); readFile(e.dataTransfer.files[0])};
+$("save").onclick = ()=>attempt(()=>{
+  run(settings());
+  download("environment.json",JSON.stringify(env,null,2)+"\n","application/json");
+});
+$("export").onclick = ()=>{
+  const csv = rows.map(r=>[r.step,r.phase,r.a,r.b,r.x,r.y].join(",")).join("\n");
+  download("synthetic.csv","step,phase,a,b,a_without_exchange,b_without_exchange\n"+csv+"\n","text/csv");
+};
+$("reset").onclick = ()=>run(JSON.parse($("example").textContent),true);
+$("reset").click();
+</script>
+</html>

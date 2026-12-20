@@ -6,6 +6,24 @@ Cell Replay Lab is a research project exploring that question with CellGemma. Th
 
 The current benchmarks cover baseline predictions and synthetic tests. The ability to reproduce real co-culture outcomes with CellGemma remains an open question.
 
+## Run the synthetic simulator
+
+Download [lab.html](simulator/lab.html) using GitHub’s **Download raw file**
+button and open it in a browser. The example runs immediately, entirely offline.
+No account, GPU, server or package installation is needed.
+
+1. Edit the two starting values and the fraction each receives from the other.
+2. Add or remove phases. Each phase sets a duration, a target for each value
+   and the fraction of the remaining distance to move per step.
+3. Select **Run simulation**. Drag the slider to inspect any step. Dashed lines
+   show the same schedule with exchange disabled.
+4. Export the trajectory as CSV or save the environment as JSON. Drag a saved
+   file onto the import area to reproduce the run. See [example.json](simulator/example.json).
+
+Each population is represented by one dimensionless number. Targets are external
+inputs to a toy equation. They are unrelated to held-out measurements. The output
+is synthetic and cannot be used as a biological prediction or a benchmark submission.
+
 ## Explore the project
 
 - [Project overview](docs/PROJECT.md) explains what a replay should show.
@@ -23,6 +41,7 @@ Run the local unit tests from the repository root.
 ```sh
 python -B -m unittest discover -s benchmarks
 python -B -m unittest discover -s scripts
+python -B -m unittest discover -s simulator  # requires Node.js to test the embedded JS
 ```
 
 ## Original CellGemma experiments
