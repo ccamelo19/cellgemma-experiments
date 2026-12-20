@@ -6,6 +6,23 @@ Cell Replay Lab is a research project exploring that question with CellGemma. Th
 
 The current benchmarks cover baseline predictions and synthetic tests. The ability to reproduce real co-culture outcomes with CellGemma remains an open question.
 
+## Run in Google Colab or Kaggle
+
+Start with **01** to check saved CellGemma predictions against archived lab
+measurements. Open a Colab link and choose **Run all**. For Kaggle, download
+the notebook from GitHub, import the `.ipynb` in a notebook session and enable
+Internet. The validation notebooks use a CPU and require no tokens.
+
+| Notebook | Colab | Output |
+|---|---|---|
+| [01 · CellGemma validation](notebooks/01_cellgemma_validation.ipynb) | [Open in Colab](https://colab.research.google.com/github/ccamelo19/cellgemma-experiments/blob/main/notebooks/01_cellgemma_validation.ipynb) | JSON and chart for 28 conditions |
+| [02 · Co-culture controls](notebooks/02_coculture_controls.ipynb) | [Open in Colab](https://colab.research.google.com/github/ccamelo19/cellgemma-experiments/blob/main/notebooks/02_coculture_controls.ipynb) | CSV and chart for three numerical models |
+| [03 · Runtime check](notebooks/03_runtime_check.ipynb) | [Open in Colab](https://colab.research.google.com/github/ccamelo19/cellgemma-experiments/blob/main/notebooks/03_runtime_check.ipynb) | GPU and public configuration diagnostics in JSON |
+
+The first two notebooks verify inputs pinned to [bb95d4d1](https://github.com/ccamelo19/cellgemma-experiments/commit/bb95d4d19a46c4687085e259db23d1fc7002311f).
+The third checks the live runtime. None of these three notebooks loads model
+weights or generates new biological predictions.
+
 ## Biological prediction checks
 
 Run `python -B scripts/validation_summary.py` to compare archived single-agent
