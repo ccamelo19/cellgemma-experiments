@@ -1,4 +1,4 @@
-# Vitarium — Replaying cell–cell experiments with CellGemma
+# Cell Replay Lab — Replaying cell–cell experiments with CellGemma
 
 Can a simulation predict what a lab measured when two cell populations shared an environment?
 
