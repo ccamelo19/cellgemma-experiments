@@ -1,0 +1,76 @@
+{
+  "by_group": [
+    {
+      "arm": "standard",
+      "mean_mae_log1p": 0.49949788,
+      "n_samples": 3,
+      "population": "epithelial",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "mean_mae_log1p": 0.48379676,
+      "n_samples": 3,
+      "population": "stromal",
+      "time_hours": 96
+    }
+  ],
+  "by_sample": [
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.45669691,
+      "measured_genes": 20697,
+      "population": "epithelial",
+      "sample_id": "P09D4:epithelial",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.4275435,
+      "measured_genes": 20697,
+      "population": "stromal",
+      "sample_id": "P09D4:stromal",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.53459495,
+      "measured_genes": 20697,
+      "population": "epithelial",
+      "sample_id": "P16D4:epithelial",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.48541986,
+      "measured_genes": 20697,
+      "population": "stromal",
+      "sample_id": "P16D4:stromal",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.50720178,
+      "measured_genes": 20697,
+      "population": "epithelial",
+      "sample_id": "P18D4:epithelial",
+      "time_hours": 96
+    },
+    {
+      "arm": "standard",
+      "genes": 20697,
+      "mae_log1p": 0.53842691,
+      "measured_genes": 20697,
+      "population": "stromal",
+      "sample_id": "P18D4:stromal",
+      "time_hours": 96
+    }
+  ],
+  "outcome_sha256": "d6bb82fd428e7aea099ecd847630797c6b8911c5ff663eb68b41a956b2839c36",
+  "prediction_sha256": "80bf73f042e08af08f57bdaf30dcd194d66d85cc8b430fddc2f69015df9914d6"
+}

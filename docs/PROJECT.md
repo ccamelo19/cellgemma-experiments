@@ -14,4 +14,4 @@ The simulator should record its predictions before it sees the measured outcomes
 
 ## Current scope
 
-The [original report](../FINAL_REPORT.md) documents CellGemma experiments and limitations. Reproducing held-out lab measurements across interacting cell populations remains a research goal. The initial focus is gene expression. Other lab readouts need their own validation.
+The [CellGemma diagnostics report](https://github.com/nminusonee/cellgemma-diagnostics) documents the earlier CellGemma stress-test experiments and failure modes. Reproducing held-out lab measurements across interacting cell populations remains a research goal. The initial focus is gene expression. Other lab readouts need their own validation.
