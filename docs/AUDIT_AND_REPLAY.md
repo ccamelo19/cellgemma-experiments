@@ -135,3 +135,23 @@ conditions, so this split cannot isolate the effect of an extra gene.
 The archive is selected, the mean shift is reconstructed, and training
 overlap is possible. These are retrospective single-agent comparisons.
 They do not establish prospective accuracy or validate cell–cell dynamics.
+
+### Retest on a common gene panel
+
+Run `python -B scripts/retest_archive.py` from the root of a full checkout.
+It reconstructs the archived scores from the 13 saved result files and four
+validation tables and stops on any mismatch with the stored decoder benchmark.
+The second pass scores the same 28 conditions on the intersection of genes
+shared by every matched group and both reference methods.
+
+| Comparison | CellGemma MAE | No change | Mean shift | Wins over both |
+|---|---:|---:|---:|---:|
+| Original panels | 0.455331 | 0.466436 | 0.460622 | 15/28 |
+| Common four genes | 0.459316 | 0.472756 | 0.465570 | 14/28 |
+
+The common panel comprises B2M, CD274, HLA-A and HLA-B. The model tied
+the stronger baseline once and lost 13 times. Of the 17 conditions that
+originally included HLA-C, 14 still beat both controls after removing it.
+The fifth gene alone therefore cannot explain the split between subsets.
+This is a retrospective sensitivity check using the original scoring code.
+It does not involve new model inference or an independent test dataset.

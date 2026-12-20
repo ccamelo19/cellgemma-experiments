@@ -148,7 +148,7 @@ def accuracy(prediction, observed):
     }
 
 
-def decoder_benchmark(results_dir, validation_dir, rank_data):
+def decoder_benchmark(results_dir, validation_dir, rank_data, *, fixed_panel=None):
     """Join saved single-agent predictions to the measured tables shipped in the repo."""
     observations = defaultdict(dict)
     for item in rank_data["top_40"] + rank_data["bottom_15"]:
@@ -219,8 +219,12 @@ def decoder_benchmark(results_dir, validation_dir, rank_data):
             unmatched.append([source, regime, *condition])
             continue
         dedup = all(d is not None for _, d in predictions)
-        panels = [("all_measured", shared),
-                  ("mean_delta_shared", [g for g in shared if g in baseline])]
+        comparable = [g for g in shared if g in baseline]
+        if fixed_panel is not None:
+            if not fixed_panel or not set(fixed_panel).issubset(comparable):
+                raise ValueError("Requested panel unavailable for a matched group")
+            comparable = sorted(set(fixed_panel))
+        panels = [("all_measured", shared), ("mean_delta_shared", comparable)]
         metrics = {}
         for panel, genes in panels:
             y = [observed[g] * math.log(2) for g in genes]
