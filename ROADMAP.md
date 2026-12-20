@@ -7,9 +7,9 @@
 
 ## Current Status
 
-- **Active Phase:** Phase 5 — Completed (Ready to Push on User Approval)
-- **Immediate Next Step:** Awaiting explicit user approval to push `main` to `origin`.
-- **Last Completed:** **Phase 5 COMPLETED** — Froze `pairwise_cytosig` predictions & score tables with SHA-256 hashes (`GSE264477` scores `40D3DB27...`, `GSE168405` scores `432525FC...`), verified `17/17` `simulator` + `5/5` `benchmarks/test_diagnostics.py` unit tests, updated `README.md`, and committed cleanly on `main`.
+- **Active Phase:** Phase 6 — Completed (`10/10` zero-shot wins across 3 independent real co-culture studies)
+- **Immediate Next Step:** Commit Phase 6 work on `main` (and push to `origin` upon explicit user approval), or begin Phase 7 (e.g., larger perturbation atlas / contact-dependent juxtacrine priors).
+- **Last Completed:** **Phase 6 COMPLETED (Tracks A, B, D)** — Added multi-step coupled rollout (`n_steps=4`) + expressed-receptor weighting (`Track A`), trained a zero-leakage `CytoSig + PROGENy + OmniPath` 2-hop graph propagator on Modal T4 GPU (`ananimm052`, 5-fold CV Pearson `r=0.506` mouse / `0.509` human, `Track B`), and imported & evaluated a 3rd real two-population GEO co-culture study (`GSE359667`, mouse PDAC mT3 + BMDM macrophages, direct & transwell, `26,188` genes, `Track D`), achieving **`10/10`** zero-shot primary wins across all 3 studies.
 
 ---
 
@@ -76,6 +76,17 @@
 - [x] Update `README.md` with reproducible commands and verified benchmark tables.
 - [x] Commit cleanly on `main` (do **not** push to `origin` until explicit user approval).
 
+### Phase 6: Stronger Two-Way Coupling, Modal Nonlinear Response & New GEO Generalization
+- [x] **Track A (Multi-Step Reciprocal Feedback & Broader Priors):**
+  - Fixed receptor-count dilution (`edge_aggregation="expressed_mean"`) and added multi-step coupled rollout (`rollout(..., n_steps=4)`) in `simulator/pairwise_cytosig.py`; tripled `GSE168405` `epithelial 96h` gain (`-0.00000415` vs `-0.00000146`) while holding `6/6` (`Follow up: yes`).
+  - Integrated `PROGENy` (14 canonical signaling pathways, `699,832` OmniPath rows) with `CytoSig` + `OmniPath/CollecTRI`.
+- [x] **Track B (Modal GPU `ananimm052` — External Perturbation-Trained Graph Propagator):**
+  - Built `modal_apps/train_cytosig_propagator.py` on Modal Tesla T4 GPU (`ananimm052`), trained strictly on external `CytoSig + PROGENy + OmniPath` priors (zero target leakage): 5-fold gene CV Pearson `r = 0.5059` (mouse) / `0.5088` (human), imputing `308` new high-confidence target genes.
+  - Scored `modal_prop` strictly zero-shot across all 3 real studies: **`10/10`** (`GSE264477` `4/4`, `GSE168405` `2/2`, `GSE359667` `4/4`), setting new best `GSE264477` `melanoma OVA 12h` (`-0.00005202`).
+- [x] **Track D (3rd Real GEO Co-Culture Benchmark — `GSE359667`):**
+  - Downloaded, SHA-256 hashed, and partitioned `GSE359667` (mouse PDAC mT3 + BMDM macrophages, `26,188` genes, direct & transwell co-culture) via `benchmarks/import_pdac_macrophage.py`.
+  - Achieved **`4/4`** strictly zero-shot wins on both `cytosig_v2` and `modal_prop`.
+
 ---
 
 ## Experiment Ledger
@@ -95,3 +106,5 @@
 | 2026-12-20 | `pairwise_cytosig` (OmniPath L–R $\to$ CytoSig experimental centroids, `step=0.25`, `thr=0.25`, homeostatic base) | `GSE168405` | **`2/2`** | `-0.0000015` (epithelial 96h) / **`-0.0000396`** (stromal 96h) | **PASSED (`Follow up: yes`).** Beat `independent` on 2/2 primary (`96h`) groups zero-shot; recovered canonical HGF/BMP/FGF2 (stromal$\to$epi) & TNFA/LIF/IL1A (epi$\to$stromal) paracrine axes. |
 | 2026-12-20 | `cytosig_first_receives` (one-way ablation: pop 1 only) | `GSE264477` / `GSE168405` | `2/4` / `1/2` | `0.0000000` (unreceived pop) / `-0.0000275` (CD8 OVA 12h) | `Follow up: no` on both studies; confirms bidirectional signaling is required to improve both populations. |
 | 2026-12-20 | `cytosig_second_receives` (one-way ablation: pop 2 only) | `GSE264477` / `GSE168405` | `2/4` / `1/2` | `0.0000000` (unreceived pop) / `-0.0000516` (melanoma OVA 12h) | `Follow up: no` on both studies; exact mirror of `first_receives`, confirming symmetric two-way `exchange` drives the `6/6` win. |
+| 2026-12-20 | `cytosig_v2` (`expressed_mean`, `n_steps=4` coupled rollout) | `GSE264477` / `GSE168405` / `GSE359667` | **`4/4` / `2/2` / `4/4`** | `-0.00000415` (epi 96h, 2.8x better) / `-0.00003631` (macrophage direct) | **`10/10` zero-shot wins** across 3 independent studies; confirmed generalization to unseen mouse PDAC + macrophage direct & transwell co-culture. |
+| 2026-12-20 | `modal_prop` (Modal T4 GPU `CytoSig+PROGENy+OmniPath` 2-hop propagator, CV `r=0.51`) | `GSE264477` / `GSE168405` / `GSE359667` | **`4/4` / `2/2` / `4/4`** | `-0.00000220` (epi 96h) / **`-0.00005202`** (melanoma OVA 12h, best yet) | **`10/10` zero-shot wins**; expanded gene coverage by +250–285 genes strictly from external priors with zero target leakage. |

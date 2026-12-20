@@ -32,6 +32,12 @@ STUDY_CONFIG = {
         "populations": ("epithelial", "stromal"),
         "patient_specific": True,
     },
+    "GSE359667": {
+        "species": "mouse",
+        "units": "counts",
+        "populations": ("macrophage", "pdac"),
+        "patient_specific": False,
+    },
 }
 
 
@@ -40,12 +46,15 @@ def main() -> None:
     parser.add_argument("--study", choices=STUDY_CONFIG, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--prior-dir", type=Path, required=True)
+    parser.add_argument("--cytosig-tsv", type=Path, default=None)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--predictions-out", type=Path, default=None)
     parser.add_argument("--model", default="pairwise_cytosig")
     parser.add_argument("--dynamics", choices=("exchange", "first_receives", "second_receives"), default="exchange")
     parser.add_argument("--step-scale", type=float, default=0.25)
     parser.add_argument("--response-threshold", type=float, default=0.25)
+    parser.add_argument("--edge-aggregation", choices=("mean", "expressed_mean", "max"), default="mean")
+    parser.add_argument("--n-steps", type=int, default=1)
     parser.add_argument("--expressed-only", action="store_true")
     args = parser.parse_args()
 
@@ -64,9 +73,10 @@ def main() -> None:
         raise ValueError("Gene panel mismatch")
 
     sp = cfg["species"]
+    cytosig_path = args.cytosig_tsv if args.cytosig_tsv is not None else args.prior_dir / "cytosig_centroid.tsv"
     priors = CytoSigPriors.from_files(
         init_genes,
-        args.prior_dir / "cytosig_centroid.tsv",
+        cytosig_path,
         args.prior_dir / f"omnipath_lr_{sp}.tsv",
     )
     active_cyto_count = sum(1 for e in priors.cytokine_lr_edges if e)
@@ -83,6 +93,7 @@ def main() -> None:
             step_scale=args.step_scale,
             response_threshold=args.response_threshold,
             expressed_only=args.expressed_only,
+            edge_aggregation=args.edge_aggregation,
         ),
     )
 
@@ -156,16 +167,36 @@ def main() -> None:
             pair_key = f"{arm}|{pat}|{pop}<-{arm}|{pat}|{partner}"
 
             time_frac = hours / max_hours
-            x0 = start_vecs[arm, pat, pop]
-            med = pop_medians[arm, pop]
-            base = med + np.exp(-time_frac) * (x0 - med)
-            receives = (
-                args.dynamics == "exchange"
-                or (args.dynamics == "first_receives" and pop == pop0)
-                or (args.dynamics == "second_receives" and pop == pop1)
-            )
-            delta = args.step_scale * time_frac * drives[pair_key] if receives else 0.0
-            pred = np.clip(base + delta, 0.0, 20.0)
+            if args.n_steps > 1:
+                adj = np.array(
+                    [
+                        [0.0, 1.0 if args.dynamics in ("exchange", "first_receives") else 0.0],
+                        [1.0 if args.dynamics in ("exchange", "second_receives") else 0.0, 0.0],
+                    ],
+                    dtype=np.float64,
+                )
+                states0 = np.stack([start_vecs[arm, pat, pop0], start_vecs[arm, pat, pop1]], axis=0)
+                targets = np.stack([pop_medians[arm, pop0], pop_medians[arm, pop1]], axis=0)
+                final_states = op.rollout(
+                    states0,
+                    adj,
+                    n_steps=args.n_steps,
+                    dt=time_frac,
+                    homeostatic_targets=targets,
+                    relaxation_rate=1.0,
+                )
+                pred = final_states[0 if pop == pop0 else 1]
+            else:
+                x0 = start_vecs[arm, pat, pop]
+                med = pop_medians[arm, pop]
+                base = med + np.exp(-time_frac) * (x0 - med)
+                receives = (
+                    args.dynamics == "exchange"
+                    or (args.dynamics == "first_receives" and pop == pop0)
+                    or (args.dynamics == "second_receives" and pop == pop1)
+                )
+                delta = args.step_scale * time_frac * drives[pair_key] if receives else 0.0
+                pred = np.clip(base + delta, 0.0, 20.0)
             pred_vectors.append(pred)
 
             truth = out_mat[out_idx[sid]]

@@ -120,6 +120,7 @@ class PairwiseCytoSigConfig:
     subtract_autocrine: bool = True
     response_threshold: float = 0.25
     expressed_only: bool = False
+    edge_aggregation: str = "mean"  # "mean", "expressed_mean", or "max"
     max_expression: float = 20.0
 
 
@@ -138,17 +139,28 @@ class PairwiseCytoSigOperator:
             if not edges:
                 continue
             total = 0.0
+            expressed_count = 0
+            best = 0.0
             for l_idx, r_idx in edges:
                 r_val = max(float(receiver[r_idx]), 0.0)
                 if r_val <= 0.0:
                     continue
+                expressed_count += 1
                 l_snd = max(float(sender[l_idx]), 0.0)
                 eng = float(np.sqrt(l_snd * r_val))
                 if self.config.subtract_autocrine:
                     l_self = max(float(receiver[l_idx]), 0.0)
                     eng = max(0.0, eng - float(np.sqrt(l_self * r_val)))
                 total += eng
-            act[c_idx] = total / len(edges)
+                if eng > best:
+                    best = eng
+            agg = self.config.edge_aggregation
+            if agg == "max":
+                act[c_idx] = best
+            elif agg == "expressed_mean":
+                act[c_idx] = total / expressed_count if expressed_count > 0 else 0.0
+            else:
+                act[c_idx] = total / len(edges)
         return act
 
     def pairwise_message(self, receiver: np.ndarray, sender: np.ndarray) -> np.ndarray:
@@ -188,3 +200,24 @@ class PairwiseCytoSigOperator:
                     aggregated[i] += w * self.pairwise_message(states[i], states[j])
 
         return np.clip(states + self.config.step_scale * dt * aggregated, 0.0, self.config.max_expression)
+
+    def rollout(
+        self,
+        states: np.ndarray,
+        adjacency: np.ndarray,
+        n_steps: int = 4,
+        dt: float = 1.0,
+        homeostatic_targets: np.ndarray | None = None,
+        relaxation_rate: float = 0.0,
+    ) -> np.ndarray:
+        """Integrate coupled N-cell reciprocal feedback over n_steps sub-steps."""
+        if n_steps < 1:
+            raise ValueError("n_steps must be >= 1")
+        cur = np.asarray(states, dtype=np.float64).copy()
+        sub_dt = dt / n_steps
+        for _ in range(n_steps):
+            if homeostatic_targets is not None and relaxation_rate > 0.0:
+                decay = float(np.exp(-relaxation_rate * sub_dt))
+                cur = homeostatic_targets + decay * (cur - homeostatic_targets)
+            cur = self.step(cur, adjacency, dt=sub_dt)
+        return cur
