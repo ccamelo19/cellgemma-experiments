@@ -106,3 +106,32 @@ Give the predictor only the initial expression and design metadata. Keep
 outcome values in the evaluator workspace. The freeze and score commands
 are independent entry points. Process-level access controls remain a task for
 the simulator runner. [Next tasks](../AGENT_TODO.md)
+
+## Do the saved predictions beat simple baselines?
+
+Run `python -B scripts/validation_summary.py` from the repository root.
+This reanalyzes the saved single-agent errors in
+[verified_metrics.json](../scripts/verified_metrics.json). It requires no
+checkpoint. It does not rerun inference or verify the source measurements.
+
+Of the archived single-agent groups, 52 had a measurement match and 68
+were unmatched. The 52 matches represent 28 distinct combinations of cell
+line, compound and dose. For each condition, average the raw decoder MAEs
+over its saved source/regime groups, then give every condition equal weight.
+This prevents frequently repeated conditions from dominating the result.
+Use only genes scored by all three methods in that condition.
+Lower mean absolute error in natural-log fold change is better.
+
+| Shared genes | Conditions | CellGemma MAE | No change | Reconstructed mean shift | Strict wins over both |
+|---|---:|---:|---:|---:|---:|
+| 4 | 11 | 0.665218 | 0.657890 | 0.656937 | 0 |
+| 5 | 17 | 0.319522 | 0.342554 | 0.333594 | 15 |
+| Combined | 28 | 0.455331 | 0.466436 | 0.460622 | 15 |
+
+The model tied the better baseline once and lost 12 times at archived
+precision. The modest aggregate gain over the mean shift depends on the
+mix of conditions. The two panel sizes represent different sets of
+conditions, so this split cannot isolate the effect of an extra gene.
+The archive is selected, the mean shift is reconstructed, and training
+overlap is possible. These are retrospective single-agent comparisons.
+They do not establish prospective accuracy or validate cell–cell dynamics.

@@ -6,6 +6,13 @@ Cell Replay Lab is a research project exploring that question with CellGemma. Th
 
 The current benchmarks cover baseline predictions and synthetic tests. The ability to reproduce real co-culture outcomes with CellGemma remains an open question.
 
+## Biological prediction checks
+
+Run `python -B scripts/validation_summary.py` to compare archived single-agent
+CellGemma predictions with lab measurements. The model beat both simple
+baselines in 15 of 28 matched conditions. See the [results and limitations](docs/AUDIT_AND_REPLAY.md#do-the-saved-predictions-beat-simple-baselines)
+for the breakdown by gene coverage and the separate co-culture evaluation.
+
 ## Run the synthetic simulator
 
 Download [lab.html](simulator/lab.html) using GitHub’s **Download raw file**
