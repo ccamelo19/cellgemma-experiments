@@ -16,6 +16,8 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+from audit_saved_runs import decoder_benchmark, factorial_audit, sensitivity, truncation_counts
+
 TAHOE_DIR = REPO / "experiments/tahoe_drug_screen/results"
 TAHOE_VAL = REPO / "experiments/tahoe_drug_screen/validation"
 T3_DIR = REPO / "experiments/tumor_tcell_interaction/results"
@@ -209,20 +211,24 @@ def main() -> None:
     ]
     json_cache = {}
     pb20_rows = []
+    control_files = dict(zip(
+        ("A549", "LoVo", "COLO205", "HT29", "Hs766T", "LOX_IMVI", "SNU423", "KATOIII", "HS578T"),
+        ("a549", "lovo", "colo205", "ht29", "hs_766t", "loximvi", "snu_423", "kato_iii", "hs_578t"),
+    ))
     for fn, cl, lineage, c_lbl, d_lbl, i_lbl, mlen in pb20_specs:
         if fn not in json_cache:
             json_cache[fn] = json.loads((TAHOE_DIR / fn).read_text(encoding="utf-8"))
         by_lc = defaultdict(lambda: defaultdict(list))
         ppp_by_lc = defaultdict(list)
         b2m_by_lc = defaultdict(list)
-        trunc_by_lc = defaultdict(list)
+        records_by_lc = defaultdict(list)
         for r in json_cache[fn]["records"]:
             gdict = r.get("genes") or r.get("tracked_lfc") or {}
             sc = mhc_only_score(gdict)
             by_lc[(r["cell_line"], r["label"])][r["cell_idx"]].append(sc)
             ppp_by_lc[(r["cell_line"], r["label"])].append(gdict.get("PPP1R15A", 0.0))
             b2m_by_lc[(r["cell_line"], r["label"])].append(gdict.get("B2M", 0.0))
-            trunc_by_lc[(r["cell_line"], r["label"])].append(bool(r.get("truncated", False)))
+            records_by_lc[(r["cell_line"], r["label"])].append(r)
 
         C = [sum(by_lc[(cl, c_lbl)][ci]) / len(by_lc[(cl, c_lbl)][ci]) for ci in range(10)]
         D = [sum(by_lc[(cl, d_lbl)][ci]) / len(by_lc[(cl, d_lbl)][ci]) for ci in range(10)]
@@ -235,16 +241,21 @@ def main() -> None:
         vs_hsa = paired_stats(C, HSA)
         inter = paired_stats(C, SUM_DI)
 
-        tr_c = round(100.0 * sum(trunc_by_lc[(cl, c_lbl)]) / len(trunc_by_lc[(cl, c_lbl)]), 1)
+        controls_path = TAHOE_DIR.parent / "controls" / f"{control_files[cl]}_controls.json"
+        controls = json.loads(controls_path.read_text())["cells"]
+        audit = factorial_audit(
+            [records_by_lc[(cl, label)] for label in (c_lbl, d_lbl, i_lbl)],
+            fn, controls, mhc_only_score,
+        )
         ppp_c = round(sum(ppp_by_lc[(cl, c_lbl)]) / len(ppp_by_lc[(cl, c_lbl)]), 4)
         b2m_c = round(sum(b2m_by_lc[(cl, c_lbl)]) / len(b2m_by_lc[(cl, c_lbl)]), 4)
 
         if inter["p"] < 0.05 and inter["diff"] > 0:
-            verdict = "Super-additive synergy (p<0.05)"
+            verdict = "Positive score-scale interaction (p<0.05)"
         elif inter["p"] < 0.05 and inter["diff"] < 0:
-            verdict = "Sub-additive / antagonistic (p<0.05)"
+            verdict = "Negative score-scale interaction (p<0.05)"
         elif vs_hsa["p"] < 0.05 and vs_hsa["diff"] > 0:
-            verdict = "HSA-positive / additive (inter NS)"
+            verdict = "HSA-positive (score-scale interaction NS)"
         else:
             verdict = "Fails HSA (NS vs single agent)"
 
@@ -261,7 +272,10 @@ def main() -> None:
             "combo_B2M": b2m_c,
             "combo_PPP1R15A": ppp_c,
             "combo_stress_flagged": ppp_c > 0.20,
-            "combo_reported_trunc_pct": tr_c,
+            "combo_reported_trunc_pct": audit["truncation"]["combo"]["trunc_pct"],
+            "experimental_units": {"pseudobulk_inputs": 10, "source_plates": 1,
+                                   "inference_scope": "variation across model inputs"},
+            **audit,
             "vs_IFNG": vs_i,
             "vs_DRUG": vs_d,
             "vs_HSA": vs_hsa,
@@ -297,17 +311,23 @@ def main() -> None:
     stim_pd1 = _cell_means("Stim_IFNG+TNF", "genes", "PDCD1")
     stim_gzmb = _cell_means("Stim_IFNG+TNF", "genes", "GZMB")
 
+    stim_records = [r for group in by_cc["Stim_IFNG+TNF"].values() for r in group]
+    sa_source = "direct_tcell_drug_safety_results.json"
     sa_rows = []
     for cond in sorted(c for c in by_cc if "+Stim" in c):
         grp = [r for ci in range(10) for r in by_cc[cond][ci]]
-        tr = round(100.0 * sum(1 for r in grp if r["truncated"]) / len(grp), 1)
+        trunc = truncation_counts(grp, sa_source)
         eff_s = paired_stats(_cell_means(cond, "eff_sum"), stim_e)
         exh_s = paired_stats(_cell_means(cond, "exh_sum"), stim_x)
         pd1_s = paired_stats(_cell_means(cond, "genes", "PDCD1"), stim_pd1)
         gzmb_s = paired_stats(_cell_means(cond, "genes", "GZMB"), stim_gzmb)
         sa_rows.append({
             "condition": cond,
-            "trunc_pct": tr,
+            "trunc_pct": trunc["trunc_pct"],
+            "truncation": trunc,
+            "dEff_sensitivity": sensitivity(
+                [grp, stim_records], sa_source, lambda arm, stim: arm["eff_sum"] - stim["eff_sum"]
+            ),
             "eff_mean": round(sum(r["eff_sum"] for r in grp) / len(grp), 4),
             "exh_mean": round(sum(r["exh_sum"] for r in grp) / len(grp), 4),
             "dEff": eff_s,
@@ -320,6 +340,9 @@ def main() -> None:
         for r, q in zip(sa_rows, qs):
             r[key]["q_fdr"] = round(q, 6)
     out["stageA_direct_tcell_safety_all9"] = {
+        "experimental_units": {"pseudobulk_inputs": 10, "donors": 1,
+                               "inference_scope": "variation across model inputs"},
+        "stim_truncation": truncation_counts(stim_records, sa_source),
         "stim_eff_mean": round(sum(stim_e) / 10, 4),
         "stim_exh_mean": round(sum(stim_x) / 10, 4),
         "arms": sa_rows,
@@ -347,10 +370,11 @@ def main() -> None:
         recs = by_reg_af[rname]
         raw_v = [sum(x["raw_genes"][g] for x in recs) / len(recs) for g in shared11]
         ded_v = [sum(x["dedup_genes"][g] for x in recs) / len(recs) for g in shared11]
-        tr = round(100.0 * sum(1 for x in recs if x["truncated"]) / len(recs), 1)
+        trunc = truncation_counts(recs, "round13")
         r13_gt11_rows.append({
             "regime": rname,
-            "trunc_pct": tr,
+            "trunc_pct": trunc["trunc_pct"],
+            "truncation": trunc,
             "raw_11gene": pearson_with_p(raw_v, gt_vec),
             "dedup_11gene": pearson_with_p(ded_v, gt_vec),
         })
@@ -405,6 +429,7 @@ def main() -> None:
 
     # 6. Tahoe-100M 379-drug per-line CD274 spike audit (Error 3.4)
     rank379 = json.loads((TAHOE_VAL / "tahoe_all_drugs_mhci_ranking.json").read_text(encoding="utf-8"))
+    out["saved_single_agent_decoder_benchmark"] = decoder_benchmark(TAHOE_DIR, TAHOE_VAL, rank379)
     per_line_cd274 = {}
     for item in rank379.get("top_40", []):
         if item["drug"] in ("XRK3F2", "9-ING-41", "GSK1059615", "Ipatasertib", "ULK-101", "Trametinib"):
