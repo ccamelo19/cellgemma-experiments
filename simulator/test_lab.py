@@ -54,3 +54,37 @@ class SimulatorTests(unittest.TestCase):
                 result = run(dict(EXAMPLE, **change))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(result.stdout, "")
+
+
+@unittest.skipUnless(shutil.which("node"), "Node required for geometry tests")
+class SpatialTests(unittest.TestCase):
+    def points(self, layout, radius):
+        script = ENGINE + '\nconsole.log(JSON.stringify(neighborhoods(process.argv[1], Number(process.argv[2]))));'
+        return json.loads(subprocess.check_output(["node", "-e", script, layout, str(radius)]))
+
+    def test_layout_comparison(self):
+        import math
+        positions = set()
+        for layout, covered in (("mixed", 126), ("split", 24), ("sectors", 47)):
+            points = self.points(layout, 22)
+            coords = {(p["x"], p["y"]) for p in points}
+            self.assertEqual(len(coords), 126)
+            self.assertTrue(all(math.hypot(*pos) <= 100 for pos in coords))
+            if positions:
+                self.assertEqual(coords, positions)
+            positions = coords
+            self.assertEqual(sum(p["group"] == "A" for p in points), 63)
+            self.assertEqual(sum(p["other"] > 0 for p in points), covered)
+            for p in points:
+                def distance(q):
+                    return math.hypot(p["x"] - q["x"], p["y"] - q["y"])
+                other = [q for q in points if q["group"] != p["group"]]
+                nearest = points[p["nearest"] - 1]
+                self.assertIn(nearest, other)
+                self.assertAlmostEqual(distance(nearest), min(map(distance, other)))
+                self.assertAlmostEqual(p["distance"], distance(nearest))
+
+    def test_radius_limits_exclude_self(self):
+        for radius, counts in ((0, (0, 0)), (200, (62, 63))):
+            for p in self.points("mixed", radius):
+                self.assertEqual((p["same"], p["other"]), counts)

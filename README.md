@@ -24,6 +24,20 @@ Each population is represented by one dimensionless number. Targets are external
 inputs to a toy equation. They are unrelated to held-out measurements. The output
 is synthetic and cannot be used as a biological prediction or a benchmark submission.
 
+### Explore distance in the dish
+
+Choose **Spatial layout** in the same file. Compare three arrangements of 63
+points per group on the same six rings. Pick any point or move the position
+slider to inspect its nearest neighbor from the other group. The search
+radius includes its boundary and excludes the selected point itself.
+
+At radius 22, the number of points with an opposite-group neighbor is
+126 of 126 when interleaved, 24 when split left and right, and 47 in four
+sectors. Export the layout as CSV to inspect individual distances and counts.
+Coordinates use the disk center as origin, with positive y downward.
+These are dimensionless geometric examples. The time course is independent
+of this layout. Neither view predicts how cells would respond to proximity.
+
 ## Explore the project
 
 - [Project overview](docs/PROJECT.md) explains what a replay should show.

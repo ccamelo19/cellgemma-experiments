@@ -27,11 +27,54 @@ hr{border:none;border-top:1px solid #dae3df;margin:18px 0}
 .stat{background:#f4f7f6;border-radius:10px;padding:12px}.stat span{font-size:13px}
 summary{cursor:pointer;font-weight:600}details{margin:18px 0;color:#365450}
 @media(max-width:870px){.grid{grid-template-columns:1fr}section{padding:14px}main{padding:18px 3%}}
+
+nav{display:flex;gap:6px;margin-bottom:16px}nav [aria-pressed=true]{background:#19473e;color:white}
+#dish{width:100%;display:block;max-width:460px;margin:auto}
+#dish [data-id]{cursor:pointer}#dish [data-id]:hover{opacity:1;stroke:#123c37}
+#spacePanel select{display:block;width:100%;font:inherit;background:white;padding:8px;border:1px solid #bccfc8;border-radius:8px;margin:6px 0 18px}
+#spacePanel input{width:100%;margin:8px 0 16px;padding:0}#spacePanel output{font-variant-numeric:tabular-nums}
+#spacePanel>p{margin-top:15px}
 </style>
 <main>
 <header><span>◉ &nbsp;Cell Replay Lab</span><small>OFFLINE / SYNTHETIC</small></header>
 <h1>Two populations, one environment</h1>
 <p class="muted">Explore how two abstract values respond to changing conditions. All units are dimensionless. This demo uses no CellGemma weights or biological measurements.</p>
+<nav aria-label="Workspace">
+<button id="timeView" aria-pressed="true">Time course</button>
+<button id="spaceView" aria-pressed="false">Spatial layout</button>
+</nav>
+<div id="spacePanel" hidden>
+<div class="grid">
+<section>
+<h2>Neighborhoods</h2>
+<p class="muted">Keep all 126 positions fixed. Change which 63 belong to each group.</p>
+<label for="layout">Arrangement</label>
+<select id="layout">
+<option value="mixed">Interleaved</option>
+<option value="split">Left and right</option>
+<option value="sectors">Four sectors</option>
+</select>
+<div class="row"><label for="radius">Search radius</label><output id="reach"></output></div>
+<input type="range" id="radius" min="0" max="200" value="22">
+<div class="row"><label for="point">Inspect position</label><output id="pointId"></output></div>
+<input type="range" id="point" min="1" max="126" value="45">
+<p class="muted">Select a dot or move the slider. The circle marks the search area. A line connects the nearest point in the other group.</p>
+<div class="stat" id="nearby" aria-live="polite"></div>
+<hr>
+<button id="saveSpace">Export positions and distances</button>
+</section>
+<section>
+<div class="row"><h2>Spatial layout</h2><b class="a">● A · 63</b><b class="b">● B · 63</b></div>
+<svg id="dish" viewBox="-110 -110 220 220" aria-label="Two sets of points in a disk of radius 100"></svg>
+<div class="pair">
+<div class="stat"><span>Mean distance to nearest other group</span><strong class="value" id="meanDistance"></strong></div>
+<div class="stat"><span>Points with the other group in range</span><strong class="value" id="coverage"></strong></div>
+</div>
+</section>
+</div>
+<p class="muted">This snapshot measures straight-line distances in arbitrary units. It does not simulate signaling, diffusion or motion, and does not change the time course.</p>
+</div>
+<div id="timePanel">
 <div class="grid">
 <section>
 <div class="row"><h2>Environment</h2><button id="reset">Reset example</button></div>
@@ -67,6 +110,7 @@ summary{cursor:pointer;font-weight:600}details{margin:18px 0;color:#365450}
 <p>Each step reads both previous values before updating either. A moves by its exchange fraction times (B − A), plus pull times (target A − A). B follows the same rule with A and B swapped. The dashed lines use the same starting values and phases with both exchange fractions set to zero.</p>
 <p>All fractions, targets and starting values are between 0 and 1. The sum of both exchange fractions and the pull must be at most 1 in every phase. This keeps updates bounded and prevents oscillation of the difference around its equilibrium. The limit is 32 phases and 10,000 steps. Files stay in your browser.</p>
 </details>
+</div>
 </main>
 <script id="engine">
 "use strict";
@@ -110,6 +154,42 @@ function simulate(env) {
     }
   }
   return rows;
+}
+
+// A disk of radius 100, with six equally spaced rings of positions.
+function neighborhoods(layout, radius) {
+  if (!["mixed","split","sectors"].includes(layout) ||
+      !Number.isFinite(radius) || radius < 0 || radius > 200)
+    throw Error("Invalid arrangement or radius");
+  const points = [];
+  for (let ring=1; ring<=6; ring++) {
+    for (let i=0; i<6*ring; i++) {
+      const theta = (i+0.25)*Math.PI/(3*ring);
+      points.push({id:points.length+1, x:16*ring*Math.cos(theta), y:16*ring*Math.sin(theta)});
+    }
+  }
+  // Rank positions so each arrangement always contains exactly half A and half B.
+  const key = p => layout === "mixed" ? p.id%2 : layout === "split" ? p.x : p.x*p.y;
+  const ordered = [...points].sort((a,b)=>key(a)-key(b) || a.id-b.id);
+  ordered.forEach((p,i)=>p.group=i<points.length/2 ? "A" : "B");
+  for (const p of points) {
+    p.same = p.other = 0;
+    p.distance = Infinity;
+    for (const q of points) {
+      if (p === q) continue;
+      const d = Math.hypot(p.x-q.x,p.y-q.y);
+      const different = p.group !== q.group;
+      if (different && d < p.distance-1e-9) {
+        p.distance = d;
+        p.nearest = q.id;
+      }
+      if (d <= radius+1e-9) {
+        if (different) p.other++;
+        else p.same++;
+      }
+    }
+  }
+  return points;
 }
 </script>
 <script type="application/json" id="example">
@@ -244,8 +324,9 @@ $("drop").ondragover = e=>{e.preventDefault(); $("drop").classList.add("over")};
 $("drop").ondragleave = ()=>$("drop").classList.remove("over");
 $("drop").ondrop = e=>{e.preventDefault(); $("drop").classList.remove("over"); readFile(e.dataTransfer.files[0])};
 $("save").onclick = ()=>attempt(()=>{
-  run(settings());
-  download("environment.json",JSON.stringify(env,null,2)+"\n","application/json");
+  const saved = settings();
+  simulate(saved);
+  download("environment.json",JSON.stringify(saved,null,2)+"\n","application/json");
 });
 $("export").onclick = ()=>{
   const csv = rows.map(r=>[r.step,r.phase,r.a,r.b,r.x,r.y].join(",")).join("\n");
@@ -253,5 +334,56 @@ $("export").onclick = ()=>{
 };
 $("reset").onclick = ()=>run(JSON.parse($("example").textContent),true);
 $("reset").click();
+
+function showSpace(active) {
+  $("spacePanel").hidden = !active;
+  $("timePanel").hidden = active;
+  $("timeView").setAttribute("aria-pressed",String(!active));
+  $("spaceView").setAttribute("aria-pressed",String(active));
+  if (active) updateSpace();
+}
+let positions;
+function updateSpace() {
+  positions = neighborhoods($("layout").value, +$("radius").value);
+  const mean = positions.reduce((sum,p)=>sum+p.distance,0)/positions.length;
+  $("meanDistance").textContent = mean.toFixed(2);
+  $("coverage").textContent = positions.filter(p=>p.other>0).length+" / "+positions.length;
+  drawSpace();
+}
+function drawSpace() {
+  const r = +$("radius").value, p = positions[$("point").value-1];
+  const q = positions[p.nearest-1];
+  $("reach").textContent = r+" units";
+  $("pointId").textContent = p.group+" · #"+p.id;
+  $("nearby").textContent = p.same+" same group, "+p.other+" other group in range. Nearest "+
+    q.group+" is #"+q.id+", "+p.distance.toFixed(2)+" units away.";
+  const dots = positions.map(v=>{
+    const visible = Math.hypot(v.x-p.x,v.y-p.y)<=r+1e-9 || v===q;
+    return '<circle data-id="'+v.id+'" cx="'+v.x+'" cy="'+v.y+'" r="4" fill="'+
+      (v.group==="A"?"#00786e":"#9241af")+'" opacity="'+(visible?1:0.45)+'"><title>'+
+      v.group+' · #'+v.id+'</title></circle>';
+  });
+  $("dish").innerHTML = '<defs><clipPath id="edge"><circle r="100"/></clipPath></defs>'+
+    '<circle r="100" fill="#f5f8f6" stroke="#b3c9bf"/>'+
+    '<g clip-path="url(#edge)"><circle cx="'+p.x+'" cy="'+p.y+'" r="'+r+
+    '" fill="#cee5d8" stroke="#527a69" stroke-dasharray="2 1"/></g>'+
+    '<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="#253530" stroke-width="1.6"/>'+
+    dots.join("")+'<circle pointer-events="none" cx="'+p.x+'" cy="'+p.y+'" r="7" fill="none" stroke="#162925" stroke-width="1.4"/>';
+}
+$("timeView").onclick = ()=>showSpace(false);
+$("spaceView").onclick = ()=>showSpace(true);
+$("point").oninput = drawSpace;
+$("radius").oninput = updateSpace;
+$("layout").onchange = updateSpace;
+$("dish").onclick = e=>{
+  const id = e.target.dataset.id;
+  if (id) { $("point").value = id; drawSpace(); }
+};
+$("saveSpace").onclick = ()=>{
+  const csv = positions.map(p=>[$("layout").value,$("radius").value,p.id,p.group,p.x,p.y,
+    p.same,p.other,p.nearest,p.distance].join(",")).join("\n");
+  download("layout.csv","layout,radius,id,group,x,y,same_in_range,other_in_range,nearest_other_id,distance\n"+csv+"\n","text/csv");
+};
+
 </script>
 </html>
