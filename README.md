@@ -1,8 +1,8 @@
-# Vitarium
+# Cell Replay Lab
 
 **Can a simulation predict what a lab will measure when two cell populations share an environment?**
 
-Vitarium is a research project exploring that question with CellGemma. The goal is to start with the recorded conditions of an experiment, predict how gene expression changes in each population, then compare those predictions with measurements held back from the simulation.
+Cell Replay Lab is a research project exploring that question with CellGemma. The goal is to start with the recorded conditions of an experiment, predict how gene expression changes in each population, then compare those predictions with measurements held back from the simulation.
 
 The current benchmarks cover baseline predictions and synthetic tests. The ability to reproduce real co-culture outcomes with CellGemma remains an open question.
 
