@@ -13,6 +13,11 @@ The current benchmarks cover baseline predictions and synthetic tests. The abili
 - [Audit and replay results](docs/AUDIT_AND_REPLAY.md) document the evidence and limitations.
 - [Development checklist](AGENT_TODO.md) tracks the remaining work.
 
+Compare the saved predictions against the best control in each group with
+`python -B benchmarks/compare_replay.py`. This runs offline without model weights.
+See the [comparison instructions](benchmarks/PROTOCOL.md#compare-a-replay-with-the-archived-controls)
+to evaluate another set of scores.
+
 Run the local unit tests from the repository root.
 
 ```sh

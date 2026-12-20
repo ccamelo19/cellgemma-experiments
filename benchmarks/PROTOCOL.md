@@ -69,3 +69,44 @@ equal to their mean, so independent relaxation duplicates persistence there.
 
 Simple exchange increases MAE in all six primary groups. This comparison
 tests a particular mixing rule. CellGemma inference remains pending.
+
+## Compare a replay with the archived controls
+
+Run these from the repository root. Only the Python standard library and
+checked-in score files are needed. No model weights or raw matrices are read.
+
+```sh
+python -B benchmarks/compare_replay.py
+python -B benchmarks/compare_replay.py --model first_receives
+python -B benchmarks/compare_replay.py --model second_receives
+```
+
+Each command validates all 138 control rows against the sample IDs, group
+labels, panel sizes and pooled errors in the two persistence reports.
+It writes group means and sample ranges as TSV on stdout. The summary on
+stderr counts only primary groups. A negative delta means lower mean MAE
+than the best of pooled, patient (where available), independent and direct.
+Tied controls are listed together. Both one-way variants and full exchange
+improved **0 of 6** primary groups each. These are descriptive comparisons
+of the saved controls. They do not measure CellGemma performance.
+
+For an independently scored candidate, supply one study at a time.
+
+```sh
+python -B benchmarks/compare_replay.py --study GSE264477 --model trial --candidate trial.tsv
+```
+
+Use a tab-separated header with the columns below. Include one row for every
+outcome, even secondary times. For a format example, see the rows labelled
+`exchange` in [the mouse scores](GSE264477.controls.tsv).
+
+- Copy `population`, `arm`, `hours`, `sample` and `genes` from the matching reference row.
+- Set `model` to the supplied name. Use the same name on every row.
+- Supply finite, nonnegative `mae` in the study's log1p units at the scorer's
+  precision of up to eight decimal places. Additional columns are ignored.
+
+Invalid files exit with an error before any table is printed. A valid comparison
+exits successfully even if the candidate loses. The follow-up decision applies
+only to the selected study or studies. Score files alone cannot prove that a
+candidate used the correct gene identities or kept outcomes hidden. Preserve
+the frozen predictions and verify the full panel separately.
