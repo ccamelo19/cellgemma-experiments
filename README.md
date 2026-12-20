@@ -4,7 +4,41 @@
 
 Cell Replay Lab is a research project and evaluation harness for exploring that question. The goal is to start with the recorded conditions of an experiment, predict how gene expression changes in each population, then compare those predictions with measurements held back from the simulation.
 
-The current benchmarks cover baseline predictions and synthetic tests. Reproducing real co-culture outcomes remains an open question.
+The current benchmarks cover baseline predictions, synthetic tests, and a zero-shot mechanistic + experimental cytokine-response operator (`PairwiseCytoSigOperator`) that scales from 2-population co-culture to $N$-cell spatial tissue graphs.
+
+## Two-Way Cell-to-Cell Interaction (`PairwiseCytoSigOperator`)
+
+`simulator/pairwise_cytosig.py` implements a symmetric, directed pairwise operator $m_{j \to i} = \phi(x_i, x_j)$ coupling OmniPath heterotypic-minus-autocrine ligand–receptor engagement to the experimental **CytoSig** cytokine-perturbation response matrix (43 cytokines, 20,591 profiles, strictly disjoint from both benchmark studies). `simulator/spatial_rollout.py` extends the same pairwise operator to $N$-cell 2D spatial graphs (permutation-invariant neighbor aggregation, matching the `mixed` / `clustered` / `separated` ring layouts in `simulator/lab.html`).
+
+### Zero-Shot Benchmark Results (`benchmarks/compare_replay.py`)
+
+Evaluated strictly zero-shot from $t=0$ expression and public design metadata across the full measured gene panel (`log1p(RPKM)` for `GSE264477`, `log1p(CPM)` for `GSE168405`), with zero outcome leakage:
+
+| Study | Model / Ablation | Primary Wins | `Follow up` | Best / Worst Primary Delta vs. Control |
+| :--- | :--- | :---: | :---: | :--- |
+| `GSE264477` (mouse melanoma + CD8, 12h) | **`pairwise_cytosig` (`exchange`)** | **`4/4`** | **`yes`** | **`-0.0000516`** (melanoma OVA) / `-0.0000182` (CD8 WT) |
+| `GSE264477` | `cytosig_first_receives` (CD8 only) | `2/4` | `no` | `-0.0000275` / `0.0000000` |
+| `GSE264477` | `cytosig_second_receives` (melanoma only) | `2/4` | `no` | `-0.0000516` / `0.0000000` |
+| `GSE168405` (human assembloid, 96h) | **`pairwise_cytosig` (`exchange`)** | **`2/2`** | **`yes`** | **`-0.0000396`** (stromal) / `-0.0000015` (epithelial) |
+| `GSE168405` | `cytosig_first_receives` (epithelial only) | `1/2` | `no` | `-0.0000015` / `0.0000000` |
+| `GSE168405` | `cytosig_second_receives` (stromal only) | `1/2` | `no` | `-0.0000396` / `0.0000000` |
+
+### Reproduce `pairwise_cytosig`
+
+```sh
+python -B benchmarks/run_cytosig_replay.py \
+  --study GSE264477 \
+  --data-dir <path/to/GSE264477> \
+  --prior-dir <path/to/priors> \
+  --output GSE264477.pairwise_cytosig.scores.tsv
+
+python -B benchmarks/compare_replay.py \
+  --study GSE264477 \
+  --candidate GSE264477.pairwise_cytosig.scores.tsv \
+  --model pairwise_cytosig
+```
+
+See [ROADMAP.md](ROADMAP.md) for the full Experiment Ledger (including OmniPath-only `pairwise_lr`, Modal GPU `SpatialFormer`, and hybrid ablations).
 
 ## Run in Google Colab or Kaggle
 

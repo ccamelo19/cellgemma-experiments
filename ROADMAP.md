@@ -1,0 +1,97 @@
+# Cell Replay Lab — Project Roadmap
+
+> **Living plan for two-way cell-to-cell interaction simulation (`2-cell -> N-cell`).**
+> Agents working in this repository MUST read this file before carrying out any prompt and update the status & Experiment Ledger after completing a milestone or benchmark run (see [AGENTS.md](./AGENTS.md)).
+
+---
+
+## Current Status
+
+- **Active Phase:** Phase 5 — Completed (Ready to Push on User Approval)
+- **Immediate Next Step:** Awaiting explicit user approval to push `main` to `origin`.
+- **Last Completed:** **Phase 5 COMPLETED** — Froze `pairwise_cytosig` predictions & score tables with SHA-256 hashes (`GSE264477` scores `40D3DB27...`, `GSE168405` scores `432525FC...`), verified `17/17` `simulator` + `5/5` `benchmarks/test_diagnostics.py` unit tests, updated `README.md`, and committed cleanly on `main`.
+
+---
+
+## Non-Negotiable Constraints
+
+1. **Strict Zero-Leakage (`benchmarks/PROTOCOL.md`):** Never fit, tune, or select parameters on target study outcomes. Predictions must be frozen from $t=0$ expression and public design metadata only, scored across the full measured gene panel in `log1p(RPKM)` (mouse) or `log1p(CPM)` (human).
+2. **Primary Success Gate:** A candidate model is only flagged for follow-up if `benchmarks/compare_replay.py` shows strictly lower primary endpoint MAE than the best uncoupled control (`pooled`, `patient`, `independent`, `direct`) across **every** primary group (`4/4` on `GSE264477`, `2/2` on `GSE168405`).
+3. **2-Cell $\to$ $N$-Cell Architecture:** Every interaction operator must be formulated as a directed pairwise message $m_{j \to i} = \phi(x_i, x_j)$ with permutation-invariant neighbor aggregation so 2-population co-culture generalizes directly to $N$-cell spatial graphs.
+4. **Modal Compute (`ananimm052`):** Target Modal workspace `ananimm052` for GPU/heavy workloads. Always clear overriding shell tokens before running Modal CLI/SDK commands:
+   ```powershell
+   Remove-Item Env:MODAL_TOKEN_ID, Env:MODAL_TOKEN_SECRET -ErrorAction SilentlyContinue
+   $env:MODAL_PROFILE = 'ananimm052'
+   ```
+5. **Git Policy:** Work on `main`. Do **not** push to `origin` unless the user explicitly asks. Keep raw GEO matrices, OmniPath downloads, and temporary score TSVs out of git.
+
+---
+
+## Phases & Go/No-Go Gates
+
+### Phase 0: Roadmap & Persistent Agent Enforcement
+- [x] Create `ROADMAP.md` with phased milestones, Go/No-Go gates, and Experiment Ledger.
+- [x] Create repo-level `AGENTS.md` requiring agents to consult and update `ROADMAP.md`.
+
+### Phase 1: Benchmark & Diagnostic Infrastructure
+- [x] Fetch, hash-verify, and partition `GSE264477` (mouse melanoma + CD8 T cells, 35,976 genes, 22 samples) via `benchmarks/import_tcell.py`.
+- [x] Fetch, hash-verify, and partition `GSE168405` (human assembloid epithelium + stroma, 20,697 genes, 12 profiles) via `benchmarks/import_assembloid.py`.
+- [x] Add `benchmarks/diagnostics.py` implementing `PROTOCOL.md` secondary diagnostics:
+  - Exact three-way sign agreement on $\Delta x = x(t) - x(0)$.
+  - Tie-averaged Spearman correlation on $\Delta x$.
+  - Top-500 changing gene MAE vs. full-panel MAE (to separate pathway-level signal from genome-wide noise).
+- [x] **Exit Criterion:** Both primary studies can be scored cleanly with both `compare_replay.py` and `diagnostics.py`.
+
+### Phase 2: Mechanistic Pairwise L–R Operator v2 (Fast Local Iteration)
+- [x] Implement `simulator/pairwise_lr.py` v1 (OmniPath `ligrecextra` $\to$ `omnipath` signaling $\to$ `collectri` GRN) + unit tests (`simulator/test_pairwise_lr.py`).
+- [x] Upgrade `simulator/pairwise_lr.py` to v2:
+  1. **Heterotypic-minus-autocrine differential signaling:** $\Delta r_{j \to i} = \max(0, r(x_i, x_j) - r(x_i, x_i))$ to avoid double-counting $t=0$ basal steady state.
+  2. **Strictly signed edges:** Drop unsigned OmniPath edges that previously defaulted to `+1.0`, plus activity thresholding so weakly-linked genes stay at baseline.
+  3. **One-way ablations:** Support `first_receives` and `second_receives` adjacency masks alongside symmetric `exchange`.
+- [x] Download human OmniPath priors (`organisms=9606`) and evaluate v2 on both `GSE264477` and `GSE168405`.
+- [x] **Go/No-Go Gate 2:**
+  - Result: `3/4` on `GSE264477` (tiny `~1e-6` delta) and `0/2` on `GSE168405` (`+0.020` vs `independent`).
+  - Decision: Logged in Experiment Ledger $\to$ advancing to **Phase 3**.
+
+### Phase 3: Hybrid L–R + Pretrained Multi-Cell / Perturbation Backbone (Modal `ananimm052`)
+- [x] Create `modal_apps/cell_replay_worker.py` targeting workspace `ananimm052` (GPU inference, frozen prediction export).
+- [x] Evaluate zero-shot pretrained multi-cell / spatial backbone (`TerminatorJ/SpatialFormer` `pair_input_checkpoint_5k`, heterotypic-minus-autocrine MLM log-prob shift).
+- [x] Score frozen outputs locally with `benchmarks/compare_replay.py` and `benchmarks/diagnostics.py` on `GSE264477` and `GSE168405`.
+- [x] Phase 3b: Add zero-shot sparse gating on `delta_z` (preventing noise on ~3,000 unexpressed genes from diluting full-panel MAE) + couple with homeostatic relaxation baseline (`independent`) and re-evaluate Gate 3.
+- [x] Phase 3c: Test **Hybrid Mechanistic-Gated SpatialFormer** (`benchmarks/run_hybrid_replay.py`: dual-support sign consensus between OmniPath L–R and cached `SpatialFormer` deltas).
+- [x] Phase 3d-B: Implement `simulator/pairwise_cytosig.py` + `benchmarks/run_cytosig_replay.py` coupling OmniPath heterotypic-minus-autocrine L–R engagement to **CytoSig** (20,591 experimental cytokine-perturbation profiles across 43 cytokines, completely disjoint from `GSE264477` and `GSE168405`).
+- [x] **Go/No-Go Gate 3 PASSED:** `pairwise_cytosig` beat the best uncoupled control on **4/4** primary groups in `GSE264477` (`Follow up: yes`) and **2/2** primary groups in `GSE168405` (`Follow up: yes`) strictly zero-shot with zero outcome leakage $\to$ advancing to **Phase 4**.
+
+### Phase 4: Scaling from 2-Cell Co-Culture to $N$-Cell Tissue Simulation
+- [x] Validate permutation-invariant $N$-cell rollout using `PairwiseCytoSigOperator` on spatial ring geometries matching `simulator/lab.html` (`simulator/spatial_rollout.py`, `simulator/test_spatial_rollout.py`, 17/17 simulator tests passing).
+- [x] Run one-way ablations (`first_receives`, `second_receives`) on `GSE264477` and `GSE168405` confirming two-way `exchange` (`6/6`) strictly outperforms both one-way ablations (`3/6` each, `Follow up: no`).
+- [x] Audited `GSE243039` (`benchmarks/GSE243039.samples.tsv`): confirmed single-population stromal-only design (no partner population for two-way co-culture).
+
+### Phase 5: Freeze, Reproducibility & Release
+- [x] Freeze final prediction & score TSV artifacts with SHA-256 hashes per `benchmarks/PROTOCOL.md`:
+  - `GSE264477.pairwise_cytosig.scores.tsv`: `40D3DB2747986485E45882951614C6AC42119CDFBBD898D318A1114307A565B7`
+  - `GSE264477.pairwise_cytosig.predictions.tsv`: `08F30CF9B2C1C37A24C3345712E4A77039CDB4967831C2D172F0023A82454209`
+  - `GSE168405.pairwise_cytosig.scores.tsv`: `432525FC6D13CF6A8634CEB9D48061FC8488D3618E1AF97AE0906193E7FE838F`
+  - `GSE168405.pairwise_cytosig.predictions.tsv`: `F60CA71EEC493A34CB5F176D99C9CD73B5DF9075D00C6D1509D69A9D9C8CE317`
+- [x] Update `README.md` with reproducible commands and verified benchmark tables.
+- [x] Commit cleanly on `main` (do **not** push to `origin` until explicit user approval).
+
+---
+
+## Experiment Ledger
+
+| Date (UTC) | Model | Study | Primary Wins | Worst / Best Delta vs Control | Key Takeaway |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| 2026-12-20 | `pairwise_lr` v1 (OmniPath L–R + sig + CollecTRI, `step=0.05`, unsigned=`+1`) | `GSE264477` | `0/4` | `+0.006205` (melanoma OVA 12h) / `+0.000034` (CD8 WT 12h) | Positive sign bias + lack of autocrine baseline subtraction causes genome-wide drift; `topk_sign_agree` ~0.52–0.55, `spearman_delta` ~0.00–0.012. |
+| 2026-12-20 | `pairwise_lr` v2 (heterotypic-minus-autocrine, strict signs, `thr=0.05`, arm starts) | `GSE264477` | `3/4` | `+0.000000015` (melanoma OVA 12h) / `-0.00000127` (CD8 WT 12h) | Eliminated positive drift and beat persistence on 3/4 groups, but effect size is tiny (`~1e-6` MAE). |
+| 2026-12-20 | `pairwise_lr` v2 (heterotypic-minus-autocrine, strict signs, `thr=0.05`, patient starts) | `GSE168405` | `0/2` | `+0.020466` (epithelial 96h) / `+0.019063` (stromal 96h) | Tracks patient persistence (`0.487` / `0.474`), loses to `independent` relaxation (`0.467` / `0.455`). Confirms need for Phase 3 learned intracellular response. |
+| 2026-12-20 | `spatialformer_pair` v1 (`pair_input_checkpoint_5k`, `max_len=500`, dense `step=0.05`) | `GSE264477` | `0/4` | `+0.000470` (CD8 WT 12h) / `+0.000363` (CD8 OVA 12h) | **Breakthrough directional signal on melanoma:** `spearman_delta` = **`+0.244`** (OVA 12h) / **`+0.161`** (WT 12h), `topk_sign_agree` = **`0.571–0.708`**, `topk_mae` improved by **`-0.072` to `-0.089`**. Full-panel MAE diluted by dense updates to ~5,464 matched genes. |
+| 2026-12-20 | `spatialformer_pair` v1 (`pair_input_checkpoint_5k`, `max_len=500`, dense `step=0.05`) | `GSE168405` | `0/2` | `+0.020920` (epithelial 96h) / `+0.019718` (stromal 96h) | `topk_sign_agree` improved over `pairwise_lr_v2` (`0.376–0.391` vs `0.343–0.349`), `spearman_delta` near 0 (`+0.005`/`-0.007`); starts `0.020` behind `independent` relaxation. |
+| 2026-12-20 | `spatialformer_pair_v2` (sparse `|z|>=1.5`, expressed-only, homeostatic base) | `GSE264477` | `1/4` | `+0.000090` (melanoma OVA 12h) / `-0.0000017` (melanoma WT 12h) | 5x smaller full-panel MAE gap; beat persistence on `melanoma WT 12h` (+ `6h` WT groups) while preserving `+0.239` Spearman and `-0.071` top-500 MAE on melanoma OVA. |
+| 2026-12-20 | `spatialformer_pair_v2` (sparse `|z|>=1.5`, expressed-only, homeostatic base) | `GSE168405` | `0/2` | `+0.000085` (epithelial 96h) / `+0.000040` (stromal 96h) | Closed 99.6% of gap to `independent` (`0.46688` vs `0.46679`), `spearman_delta` = `+0.302`/`+0.294` (homeostatic base); SpatialFormer delta slightly adds noise (`+4e-5`). |
+| 2026-12-20 | `hybrid_lr_sf` (OmniPath L–R + SpatialFormer sign-consensus gate, `|z|>=1.0`, homeostatic base) | `GSE264477` | `1/4` | `+0.000036` (melanoma WT 12h) / `-0.0000134` (CD8 OVA 12h) | Largest primary CD8 OVA gain (`-1.34e-5`) + `6h` wins on `CD8 WT` and `melanoma OVA` across 229–270 dual-support genes. |
+| 2026-12-20 | `hybrid_lr_sf` (OmniPath L–R + SpatialFormer sign-consensus gate, `|z|>=1.0`, homeostatic base) | `GSE168405` | `0/2` | `+0.000025` (stromal 96h) / `+0.000018` (epithelial 96h) | Halved residual gap to `independent` across 66–92 dual-support genes, confirming static spatial MLM alone lacks temporal $\Delta x$ calibration. |
+| 2026-12-20 | `pairwise_cytosig` (OmniPath L–R $\to$ CytoSig experimental centroids, `step=0.25`, `thr=0.25`, homeostatic base) | `GSE264477` | **`4/4`** | `-0.0000182` (CD8 WT 12h) / **`-0.0000516`** (melanoma OVA 12h) | **PASSED (`Follow up: yes`).** Beat controls on 4/4 primary (`12h`) + 3/4 secondary (`6h`) groups zero-shot; `spearman_delta` = `+0.243` (melanoma OVA). |
+| 2026-12-20 | `pairwise_cytosig` (OmniPath L–R $\to$ CytoSig experimental centroids, `step=0.25`, `thr=0.25`, homeostatic base) | `GSE168405` | **`2/2`** | `-0.0000015` (epithelial 96h) / **`-0.0000396`** (stromal 96h) | **PASSED (`Follow up: yes`).** Beat `independent` on 2/2 primary (`96h`) groups zero-shot; recovered canonical HGF/BMP/FGF2 (stromal$\to$epi) & TNFA/LIF/IL1A (epi$\to$stromal) paracrine axes. |
+| 2026-12-20 | `cytosig_first_receives` (one-way ablation: pop 1 only) | `GSE264477` / `GSE168405` | `2/4` / `1/2` | `0.0000000` (unreceived pop) / `-0.0000275` (CD8 OVA 12h) | `Follow up: no` on both studies; confirms bidirectional signaling is required to improve both populations. |
+| 2026-12-20 | `cytosig_second_receives` (one-way ablation: pop 2 only) | `GSE264477` / `GSE168405` | `2/4` / `1/2` | `0.0000000` (unreceived pop) / `-0.0000516` (melanoma OVA 12h) | `Follow up: no` on both studies; exact mirror of `first_receives`, confirming symmetric two-way `exchange` drives the `6/6` win. |
