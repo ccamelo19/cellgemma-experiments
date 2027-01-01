@@ -245,14 +245,14 @@ def build_batch_notebook(data: bytes | None = None) -> str:
         cell("markdown", body)
 
     subtitle = _header_subtitle(data)
-    md(f"""# Cell Replay Lab  /  Multi-Donor Batch Evaluation
+    md(f"""# CellDuo · Multi-donor evaluation
 {subtitle}
 
 Select **Runtime → Change runtime type → GPU (T4)** and **Run all**.
-One shared 4-bit CellGemma processes all donor pairs across `off`, `fixed`, `exchange`,
-and `sender_permutation` modes. Because `Response` caches every generation by prompt SHA-256
-and atomically writes to Google Drive after each call, shared donor prompts are computed once
-and interrupted sessions resume automatically without losing progress.
+One shared 4-bit CellGemma processes all donor pairs. Each pair includes fixed-sender,
+two-way, one-way, shuffled-sender and unchanged controls. Prompt caching uses a separate
+file for each generation configuration. Drive checkpointing is enabled by default.
+Only use data approved for this runtime and the selected storage location.
 
 This is a software experiment on baseline day-zero expression data. No endpoint matrix is
 embedded or read during simulation.""")

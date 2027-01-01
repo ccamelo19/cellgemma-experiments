@@ -104,8 +104,8 @@ diff -u benchmarks/GSE168405.persistence.json endo-score.json
 
 Give the predictor only the initial expression and design metadata. Keep
 outcome values in the evaluator workspace. The freeze and score commands
-are independent entry points. Process-level access controls remain a task for
-the simulator runner. [Next tasks](../AGENT_TODO.md)
+are independent entry points. See the [isolated replay procedure](../benchmarks/PROTOCOL.md#frozen-replay)
+and [current roadmap](../ROADMAP.md).
 
 ## Do the saved predictions beat simple baselines?
 

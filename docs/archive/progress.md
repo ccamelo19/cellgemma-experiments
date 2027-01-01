@@ -1,4 +1,6 @@
-> Historical notes. See the [current handoff](../AGENT_TODO.md) for the latest status.
+> Archived material from the original experiment series. See the [current results](../RESULTS.md) for the feedback study.
+
+> Historical notes. See the [current roadmap](../../ROADMAP.md) for the latest status.
 
 # Steps 01–03
 

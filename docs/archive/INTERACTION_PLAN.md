@@ -1,4 +1,6 @@
-> Historical notes. See the [current handoff](AGENT_TODO.md) for the latest status.
+> Archived material from the original experiment series. See the [current results](../RESULTS.md) for the feedback study.
+
+> Historical notes. See the [current roadmap](../../ROADMAP.md) for the latest status.
 
 # Can T-cell context predict endometrial cell state?
 
@@ -8,9 +10,9 @@ Review of main at 50177bc. Working assumption for the first benchmark is nonmali
 
 Run `python -B scripts/audit_interaction_inputs.py` from the repository root. This reads archived v4 JSON on CPU and checks all 18 arm-by-turn summaries. The findings below apply to v4 only.
 
-- [Setup](experiments/overnight_iteration12_suite.py#L650-L681) pairs LOX-IMVI or Hs766T with [blood CD8 pseudobulks](experiments/tumor_tcell_interaction/controls/fetch_cd8_tcell_controls.py#L40-L108) by array position. The report identifies one blood donor. Each arm has five pair indices repeated under two seeds. The summary field n_pairs counts ten trajectories. Neither seeds nor indices supply independent donors or evidence of physical contact.
-- [Initialization](experiments/overnight_iteration12_suite.py#L687-L710) gives even the untreated arm IFNG on turn one. Untreated means no drug here. Later turns reuse the current state in both prompt fields and apply a fixed half residual. There is no measured time interval for these updates.
-- [Routing](experiments/overnight_iteration12_suite.py#L749-L770) adds signals based on thresholds. [Reporting](experiments/overnight_iteration12_suite.py#L838-L840) counts prompt contents. IFNG input reproduces engaged_pct (99/180 turns overall) and TGFB1 plus IL10 input reproduces escape_pct (33/180). The corresponding labels should be ifng_input_pct and tgfb1_il10_input_pct. Preserve the original files for reproducibility. Use independent measurements for outcomes.
+- [Setup](../../experiments/overnight_iteration12_suite.py#L650-L681) pairs LOX-IMVI or Hs766T with [blood CD8 pseudobulks](../../experiments/tumor_tcell_interaction/controls/fetch_cd8_tcell_controls.py#L40-L108) by array position. The report identifies one blood donor. Each arm has five pair indices repeated under two seeds. The summary field n_pairs counts ten trajectories. Neither seeds nor indices supply independent donors or evidence of physical contact.
+- [Initialization](../../experiments/overnight_iteration12_suite.py#L687-L710) gives even the untreated arm IFNG on turn one. Untreated means no drug here. Later turns reuse the current state in both prompt fields and apply a fixed half residual. There is no measured time interval for these updates.
+- [Routing](../../experiments/overnight_iteration12_suite.py#L749-L770) adds signals based on thresholds. [Reporting](../../experiments/overnight_iteration12_suite.py#L838-L840) counts prompt contents. IFNG input reproduces engaged_pct (99/180 turns overall) and TGFB1 plus IL10 input reproduces escape_pct (33/180). The corresponding labels should be ifng_input_pct and tgfb1_il10_input_pct. Preserve the original files for reproducibility. Use independent measurements for outcomes.
 - 158/180 T-cell and 114/167 executed tumor generations are marked truncated. Thirteen tumor slots were skipped by design. Only 7/180 turns have two nonempty, untruncated outputs and 0/60 trajectories meet this criterion throughout. This is a conservative diagnostic. A partial generation may contain useful values, and the flag alone cannot establish validity. Filtering to those seven risks selection bias.
 
 ## Agent handoff in dependency order

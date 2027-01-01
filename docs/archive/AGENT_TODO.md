@@ -1,6 +1,8 @@
+> Archived material from the original experiment series. See the [current results](../RESULTS.md) for the feedback study.
+
 # Agent handoff for the two-population replay
 
-Start with [the audit and replay notes](docs/AUDIT_AND_REPLAY.md). Take the
+Start with [the audit and replay notes](../../docs/AUDIT_AND_REPLAY.md). Take the
 first open task with its dependencies met. Record inputs, source hashes,
 commands, results and unresolved assumptions in your handoff.
 
@@ -64,7 +66,7 @@ accounting, direction and ranking, and process-level outcome isolation.
 
 ## Development controls and disease data
 
-See [the protocol and comparison](benchmarks/PROTOCOL.md) for replay commands,
+See [the protocol and comparison](../../benchmarks/PROTOCOL.md) for replay commands,
 hashes, assumptions and results. Run `python -B -m unittest discover -s benchmarks`.
 The next model needs an independent, nondegenerate mouse control and verified
 species support. The [model card](https://huggingface.co/google/cellgemma-e4b)

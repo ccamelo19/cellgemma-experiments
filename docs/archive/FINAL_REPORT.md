@@ -1,9 +1,11 @@
+> Archived material from the original experiment series. See the [current results](../RESULTS.md) for the feedback study.
+
 # Empirical Stress Test & Audit of `google/cellgemma-e4b` for Tumor MHC-I Immune Sensitization
 
-**Research Synthesis — Iterations 1–13 (Programmatically Verified from Raw JSONs)**  
-**Repository:** `nminusonee/cellgemma-experiments`  
-**Model:** `google/cellgemma-e4b` (`tahoe`, `k562`, and `dong` `ExpressionDecoder`s)  
-**Canonical Metrics Source:** [`scripts/verify_all_claims.py`](scripts/verify_all_claims.py) $\to$ [`scripts/verified_metrics.json`](scripts/verified_metrics.json)
+**Research Synthesis — Iterations 1–13 (Programmatically Verified from Raw JSONs)**
+**Repository:** `nminusonee/cellgemma-experiments`
+**Model:** `google/cellgemma-e4b` (`tahoe`, `k562`, and `dong` `ExpressionDecoder`s)
+**Canonical Metrics Source:** [`scripts/verify_all_claims.py`](../../scripts/verify_all_claims.py) $\to$ [`scripts/verified_metrics.json`](../../scripts/verified_metrics.json)
 
 > **Scope & Framing Disclosure:** All results below are **purely *in silico*** evaluations of `google/cellgemma-e4b` (**`7,561` executed GPU generations** across `7,610` scheduled slots — `5,430` `tahoe` drug/cytokine runs, `280` `k562` CRISPR runs, `1,391` executed + `49` skipped 0-token heuristic closed-loop `tahoe` $\leftrightarrow$ `dong` runs, and `460` direct `dong` CD8⁺ T-cell runs), cross-referenced against all `379` `0.5 µM` compounds in `tahoebio/Tahoe-100M` (`4,455` differential-expression rows). Because `google/cellgemma-e4b` was fine-tuned on `Tahoe-100M` (and `Drug + IFN-γ` tumor combos and `Drug + Cytokine` T-cell prompts are **double out-of-distribution**), this repository is best read as an **empirical benchmark and failure-mode field guide** rather than wet-lab therapeutic proof.
 
@@ -11,7 +13,7 @@
 
 ## CPU re-audit
 
-See [the audit and replay handoff](docs/AUDIT_AND_REPLAY.md) for stop-status evidence,
+See [the audit and replay handoff](../../docs/AUDIT_AND_REPLAY.md) for stop-status evidence,
 matched completed-output sensitivity, and decoder baselines. The tumor comparisons
 below use ten pseudobulk inputs assembled from two to three wells on one plate per
 line. The direct CD8 comparisons use ten inputs from one donor. P-values and
@@ -45,13 +47,13 @@ q-values quantify variation across model inputs in this audit.
 
 ## 1. Pan-Cancer `Drug + IFN-γ` Factorial (9 Lines / 7 Organs, Matched PB20, Pure MHC-I Score)
 
-To eliminate the biological error of including immunosuppressive `GPNMB` positively inside an MHC-I score (and the `0.25×` vs `1.0×` weight mismatch between Round 10 and Rounds 3/11/13), all values in Table 1 are recomputed directly from raw JSONs via [`verify_all_claims.py`](scripts/verify_all_claims.py) using the unified pure MHC-I score **`B2M + HLA-A + HLA-B + HLA-C - max(0, CD274)`** across `10` PB20 controls (`df = 9`, two-sided paired `t`-tests with BH-FDR `q` across all `10` rows — note `A549` contributes 2 rows; HSA uses conservative cell-wise `C_k - max(D_k, I_k)`, with identical `7/10` pass/fail under formal IUT `max(p(C vs D), p(C vs I))`).
+To eliminate the biological error of including immunosuppressive `GPNMB` positively inside an MHC-I score (and the `0.25×` vs `1.0×` weight mismatch between Round 10 and Rounds 3/11/13), all values in Table 1 are recomputed directly from raw JSONs via [`verify_all_claims.py`](../../scripts/verify_all_claims.py) using the unified pure MHC-I score **`B2M + HLA-A + HLA-B + HLA-C - max(0, CD274)`** across `10` PB20 controls (`df = 9`, two-sided paired `t`-tests with BH-FDR `q` across all `10` rows — note `A549` contributes 2 rows; HSA uses conservative cell-wise `C_k - max(D_k, I_k)`, with identical `7/10` pass/fail under formal IUT `max(p(C vs D), p(C vs I))`).
 
-![Pan-Cancer PB20 Factorial and Direct CD8+ T-Cell Safety](figures/fig9_pancancer_9line_and_tcell_safety.png)
+![Pan-Cancer PB20 Factorial and Direct CD8+ T-Cell Safety](../../figures/fig9_pancancer_9line_and_tcell_safety.png)
 
-![Pan-Cancer 6-Line MHC-I Heatmap](figures/fig6_pancancer_6line_heatmap.png)
+![Pan-Cancer 6-Line MHC-I Heatmap](../../figures/fig6_pancancer_6line_heatmap.png)
 
-![Round 10 Pseudobulk Audit and K562 Round 6 Epistasis](figures/fig8_pseudobulk_revalidation_and_k562_r6.png)
+![Round 10 Pseudobulk Audit and K562 Round 6 Epistasis](../../figures/fig8_pseudobulk_revalidation_and_k562_r6.png)
 
 | Tumor Line (Organ / Driver) | Combo (`0.5 µM`) | `C` / `D` / `I` | `C - I` (`t`, `p`) | `C - D` (`t`, `p`) | **HSA `C - max(D,I)`** (`t`, `p`, `q`) | **Score interaction `C - D - I`** (`t`, `p`, `q`) | `PPP1R15A` (`mlen`, `Tr%`) | Verdict |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -70,16 +72,16 @@ To eliminate the biological error of including immunosuppressive `GPNMB` positiv
 
 *Round 12 (`8192`-Token Audit, `240` jobs):* Extending `max_tokens = 8192` (`max_model_len = 12288`) confirmed non-terminating runaway generation on `190/240` (`79.2%`) runs (hitting the context ceiling at **`7,288–7,375`** output tokens), while individual clean completions (`n = 50`) spanned **`643–6,607` tokens** (per-arm clean means `1,176–3,821` — several clean completions legitimately exceeded `4,096` tokens). At `8192` tokens, both `HT-29 Combo` (`+0.173` pure MHC-I) and `Hs 766T Combo` (`+0.055`, with clean `n = 4` subset scoring `-0.090`) dropped below `IFNG_alone` (`+0.181`, `+0.161`).
 
-*Full tables:* [`round3_ifng_factorial_summary.csv`](experiments/tahoe_drug_screen/results/round3_ifng_factorial_summary.csv), [`round10_pseudobulk_revalidation_summary.csv`](experiments/tahoe_drug_screen/results/round10_pseudobulk_revalidation_summary.csv), [`round11_new_organs_pb20_summary.csv`](experiments/tahoe_drug_screen/results/round11_new_organs_pb20_summary.csv), [`round12_8192tok_audit_summary.csv`](experiments/tahoe_drug_screen/results/round12_8192tok_audit_summary.csv).
+*Full tables:* [`round3_ifng_factorial_summary.csv`](../../experiments/tahoe_drug_screen/results/round3_ifng_factorial_summary.csv), [`round10_pseudobulk_revalidation_summary.csv`](../../experiments/tahoe_drug_screen/results/round10_pseudobulk_revalidation_summary.csv), [`round11_new_organs_pb20_summary.csv`](../../experiments/tahoe_drug_screen/results/round11_new_organs_pb20_summary.csv), [`round12_8192tok_audit_summary.csv`](../../experiments/tahoe_drug_screen/results/round12_8192tok_audit_summary.csv).
 
 ---
 
 ## 2. Low-Dose Titration (`Round 5`, `360` Jobs)
 
-![Dose-Titration Trade-Off](figures/fig2_dose_stress_tradeoff.png)
+![Dose-Titration Trade-Off](../../figures/fig2_dose_stress_tradeoff.png)
 
 - **A549 (matched PB20):** `Binimetinib 0.25 µM + IFN-γ` lowered `PPP1R15A` below `0.20` (`0.18352` vs `0.2446` at `0.5 µM`) while preserving pure MHC-I `0.16703` (reported `immune_score = 0.16769`, one-sample `t = 4.364`; `B2M = +0.15114`, one-sample `B2M t = 5.986`).
-- **COLO 205 *(legacy single-cell controls — not yet re-run on PB20 at 0.25 µM)*:** `Afatinib 0.25 µM + IFN-γ` showed `PPP1R15A = 0.19401`, `B2M = +0.15259`. Note that in Round 13 (`R0`), first-occurrence deduplication pushed `PPP1R15A` back above `0.20` in `0.5 µM` `COLO 205 Combo` (`0.158` $\to$ `0.228`), so ER-stress clearance is sensitive to decoder aggregation. *Full table:* [`round5_lowdose_summary.csv`](experiments/tahoe_drug_screen/results/round5_lowdose_summary.csv).
+- **COLO 205 *(legacy single-cell controls — not yet re-run on PB20 at 0.25 µM)*:** `Afatinib 0.25 µM + IFN-γ` showed `PPP1R15A = 0.19401`, `B2M = +0.15259`. Note that in Round 13 (`R0`), first-occurrence deduplication pushed `PPP1R15A` back above `0.20` in `0.5 µM` `COLO 205 Combo` (`0.158` $\to$ `0.228`), so ER-stress clearance is sensitive to decoder aggregation. *Full table:* [`round5_lowdose_summary.csv`](../../experiments/tahoe_drug_screen/results/round5_lowdose_summary.csv).
 
 ---
 
@@ -101,7 +103,7 @@ To eliminate the biological error of including immunosuppressive `GPNMB` positiv
 
 ### 3.2 Full 379-Drug `Tahoe-100M` Experimental Ranking (`0.5 µM`, `4,455` Rows)
 
-Mining all `379` `0.5 µM` compounds in `tahoebio/Tahoe-100M` `pseudobulk_differential_expression` ([`tahoe_all_drugs_mhci_ranking.json`](experiments/tahoe_drug_screen/validation/tahoe_all_drugs_mhci_ranking.json)) ranked drugs across `A549`, `COLO 205`, and `HT-29`. Crucially, reporting per-line `CD274` reveals strong **cell-line heterogeneity** hidden by the 3-line mean:
+Mining all `379` `0.5 µM` compounds in `tahoebio/Tahoe-100M` `pseudobulk_differential_expression` ([`tahoe_all_drugs_mhci_ranking.json`](../../experiments/tahoe_drug_screen/validation/tahoe_all_drugs_mhci_ranking.json)) ranked drugs across `A549`, `COLO 205`, and `HT-29`. Crucially, reporting per-line `CD274` reveals strong **cell-line heterogeneity** hidden by the 3-line mean:
 
 | Rank | Compound (`0.5 µM`) | Mechanism | Mean `MHC-I` Sum | Mean `CD274` | **Per-Line `CD274` (`A549` / `COLO 205` / `HT-29`)** | Mean `PPP1R15A` |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -119,9 +121,9 @@ Mining all `379` `0.5 µM` compounds in `tahoebio/Tahoe-100M` `pseudobulk_differ
 
 ### 3.3 Full Dynamic-Range Calibration Audit (`Round 9`, `420` Jobs; Pooled Across R3/4/7/9)
 
-![CellGemma Full Dynamic-Range Calibration Audit](figures/fig7_dynamic_range_audit.png)
+![CellGemma Full Dynamic-Range Calibration Audit](../../figures/fig7_dynamic_range_audit.png)
 
-Testing the top 5 `Tahoe-100M` inducers and 2 bottom-10 suppressors in `A549` (PB20) and `COLO 205` (legacy single-cell) revealed a **mean-shift regression-to-the-mean wall**: on all 5 extreme non-MAPK inducers, `CellGemma` reverted to `mean_delta_global` (`B2M = +0.051–0.058`, `CD274 = +0.0012`), while **`Tofacitinib`** sign-inverted positive in both lines (persisting on PB20 in Round 10: `+0.093`). *(Salt-form disclosure: Round 9 queried `XRK3F2` as the `.Cl` HCl salt SMILES; `Tofacitinib` was queried as free base matching `#373 Tofacitinib` in `Tahoe-100M`.)* *Full table:* [`round9_tahoe_superstars_summary.csv`](experiments/tahoe_drug_screen/results/round9_tahoe_superstars_summary.csv).
+Testing the top 5 `Tahoe-100M` inducers and 2 bottom-10 suppressors in `A549` (PB20) and `COLO 205` (legacy single-cell) revealed a **mean-shift regression-to-the-mean wall**: on all 5 extreme non-MAPK inducers, `CellGemma` reverted to `mean_delta_global` (`B2M = +0.051–0.058`, `CD274 = +0.0012`), while **`Tofacitinib`** sign-inverted positive in both lines (persisting on PB20 in Round 10: `+0.093`). *(Salt-form disclosure: Round 9 queried `XRK3F2` as the `.Cl` HCl salt SMILES; `Tofacitinib` was queried as free base matching `#373 Tofacitinib` in `Tahoe-100M`.)* *Full table:* [`round9_tahoe_superstars_summary.csv`](../../experiments/tahoe_drug_screen/results/round9_tahoe_superstars_summary.csv).
 
 ---
 
@@ -129,7 +131,7 @@ Testing the top 5 `Tahoe-100M` inducers and 2 bottom-10 suppressors in `A549` (P
 
 Across 7 dual-T4 rounds (`5` K562 cells × `2` seeds per target, 4-bit NF4 + `bfloat16`), we probed `WARS1`/`MYC`/`TXNIP` under genetic knockdowns (`B2M`/`HLA-A/B/C` are absent from the K562 control panel).
 
-![K562 CRISPR Synergy and STAT1 Epistasis](figures/fig3_k562_stat1_epistasis.png)
+![K562 CRISPR Synergy and STAT1 Epistasis](../../figures/fig3_k562_stat1_epistasis.png)
 
 | Target (Round / Token Cap) | `WARS1` Mean LFC (`% > 0.05`) | `MYC` Mean LFC | `TXNIP` Mean LFC | Critical Evaluation |
 | :--- | :---: | :---: | :---: | :--- |
@@ -144,7 +146,7 @@ Across 7 dual-T4 rounds (`5` K562 cells × `2` seeds per target, 4-bit NF4 + `bf
 2. **ATF4 / Integrated Stress Response confound:** Round 7 `top_up` lists are dominated by ISR genes (`DDIT4`, `DDIT3`/CHOP, `CEBPB`, `ATF5`, `TXNIP`), which are known transcriptional drivers of `WARS1` independent of IFN-γ signaling.
 3. **Mechanical decoder-length confound & lack of Perturb-seq validation:** Because `ExpressionDecoder` receives `[is_up, rank, len(up), len(down)]` as MLP features, changing `max_new_tokens` (`512` $\to$ `1536`, still `82.5%` truncated) alters `len(up)/len(down)` and mechanically shifts amplitudes even at identical ranks. Single knockdowns have **not** been benchmarked against public Replogle/Nadig K562 Perturb-seq ground truth.
 
-*Full tables:* [`k562_round1_summary.csv`](experiments/k562_crispr_screen/round1_target_validation/results/k562_round1_summary.csv) through [`k562_round7_summary.csv`](experiments/k562_crispr_screen/round7_1536tok_audit/k562_round7_summary.csv).
+*Full tables:* [`k562_round1_summary.csv`](../../experiments/k562_crispr_screen/round1_target_validation/results/k562_round1_summary.csv) through [`k562_round7_summary.csv`](../../experiments/k562_crispr_screen/round7_1536tok_audit/k562_round7_summary.csv).
 
 ---
 
@@ -170,26 +172,26 @@ All `9` stimulated drug conditions (`10` PBMC3k CD8⁺ pseudobulks from **1 heal
 
 ### 5.2 Heuristic Closed-Loop `tahoe` $\leftrightarrow$ `dong` Toy Simulation (v1–v4, `1,391` Executed GPU Gens / `1,440` Slots)
 
-![Track 3 v2 Toy Loop and Experimental Cross-Tumor Benchmark](figures/fig5_v2_coevolution_and_benchmark.png)
+![Track 3 v2 Toy Loop and Experimental Cross-Tumor Benchmark](../../figures/fig5_v2_coevolution_and_benchmark.png)
 
-![Track 3 v4 PB20 Toy Loop and K562 1536-Token Audit](figures/fig10_track3_v4_and_k562_1536tok.png)
+![Track 3 v4 PB20 Toy Loop and K562 1536-Token Audit](../../figures/fig10_track3_v4_and_k562_1536tok.png)
 
 **Critical architectural disclosure:** Track 3 v1–v4 is a **deterministic heuristic toy loop**, not emergent T-cell recognition or tumor immune escape:
 - `"T-cell engaged"` (`IL2+IFNG`) and `"Tumor escape"` (`TGFB1+IL10`) are hard-coded Python `if/else` thresholds on `immune_score` (`>= 0.08` vs `< 0.02`), and the `CD274 < 0.05` checkpoint gate triggered rarely (`14 / 720` = `1.9%` of trajectory-turns across v1–v4).
 - On Turns 2–3, setting `prompt_base = tr["x_cur"]` makes `Source:` and `Mean Global prediction:` **identical** in the prompt (violating CellGemma's trained residual template) and applies an arbitrary `0.5 * residual` damping factor.
-- Track 3 **v1** (`338` executed gens, drifted `2048`-tok legacy pilot, see [`two_way_coevolution_summary.csv`](experiments/tumor_tcell_interaction/results/two_way_coevolution_summary.csv)) had `5` arms × `6` pairs × 2 seeds (`df = 5`), whereas **v2–v4** had `6` arms × **`5` cell pairs × 2 seeds = 10 trajectories (`df = 4`)**.
+- Track 3 **v1** (`338` executed gens, drifted `2048`-tok legacy pilot, see [`two_way_coevolution_summary.csv`](../../experiments/tumor_tcell_interaction/results/two_way_coevolution_summary.csv)) had `5` arms × `6` pairs × 2 seeds (`df = 5`), whereas **v2–v4** had `6` arms × **`5` cell pairs × 2 seeds = 10 trajectories (`df = 4`)**.
 
 Under those caveats, paired cell-pair `t`-tests (`df = 4`) at Turn 3 (pure MHC-I excluding `GPNMB` for `dTum`; per-trajectory `eff_exh_ratio` clamped at `exh >= 0.25` for `dRatio`):
 - **v2 (`A549` PB20):** `Binimetinib 0.25 µM` vs Untreated: `dTum = +0.202 (t=+4.01, p=0.016)`, `dRatio = +8.05 (t=+4.80, p=0.009)`; `Afatinib 0.5 µM`: `dTum = +0.109 (t=+6.60, p=0.003)`, `dRatio = +4.06 (t=+4.60, p=0.010)`; `Panobinostat 0.5 µM`: `dTum = -0.105 (t=-2.77, p=0.051)`.
 - **v4 (`LOX-IMVI` & `Hs 766T` PB20):** All arms are **statistically non-significant at `df = 4`** (`LOX-IMVI Binimetinib`: `dTum = +0.091, t=+1.29, p=0.267`; `LOX-IMVI Trametinib`: `t=+0.41, p=0.704`; `Hs 766T Binimetinib 0.25 µM`: `dTum = -0.356, t=-2.55, p=0.063`).
 
-*Full outputs:* [`direct_tcell_drug_safety_summary.csv`](experiments/tumor_tcell_interaction/results/direct_tcell_drug_safety_summary.csv), [`two_way_coevolution_v2_summary.csv`](experiments/tumor_tcell_interaction/results/two_way_coevolution_v2_summary.csv), [`two_way_coevolution_v4_pb20_summary.csv`](experiments/tumor_tcell_interaction/results/two_way_coevolution_v4_pb20_summary.csv).
+*Full outputs:* [`direct_tcell_drug_safety_summary.csv`](../../experiments/tumor_tcell_interaction/results/direct_tcell_drug_safety_summary.csv), [`two_way_coevolution_v2_summary.csv`](../../experiments/tumor_tcell_interaction/results/two_way_coevolution_v2_summary.csv), [`two_way_coevolution_v4_pb20_summary.csv`](../../experiments/tumor_tcell_interaction/results/two_way_coevolution_v4_pb20_summary.csv).
 
 ---
 
 ## 6. Round 13 Sampling & Decoder Mitigation Ablation (`460` Jobs, `648.88s`)
 
-![Round 13 Runaway Mitigation Ablation](figures/fig11_round13_runaway_mitigation.png)
+![Round 13 Runaway Mitigation Ablation](../../figures/fig11_round13_runaway_mitigation.png)
 
 Testing `repetition_penalty`, temperature, and **first-occurrence gene deduplication** across `COLO 205`, `Hs 766T`, `SNU-423` (`360` `tahoe` jobs) and `5` `dong` T-cell conditions (`100` jobs) established:
 1. **`repetition_penalty > 1.0` FALSIFIED:** Rather than stopping runaway loops, `rp = 1.05–1.10` trapped generation in persistent alternating `+GENE -GENE` sequences (`up/dn = 1.03–1.04`, whereas normal clean `R0` completions finish with `+`-rich tails `up/dn = 1.55`; vLLM's `repetition_penalty` also penalizes `<turn|>` which already appears in the user prompt), quadrupling truncation on `COLO 205 + Afatinib 0.5 µM` (`20%` $\to$ `80%`) and doubling duplicates (`11.2%` $\to$ `23.8%`).
@@ -197,12 +199,12 @@ Testing `repetition_penalty`, temperature, and **first-occurrence gene deduplica
 3. **Critical side effect on ER-stress claims:** In `R0`, deduplication **increased `PPP1R15A` across all three combos** — pushing `COLO 205 Combo` (`0.158` $\to$ `0.228`) and `Hs 766T Combo` (`0.151` $\to$ `0.213`) **above the `0.20` ER-stress flag**, and raising `SNU-423 Combo` `PPP1R15A` by `+41%` (`0.139` $\to$ `0.197`, breaching `> 0.20` in `R1` `0.224` & `R2` `0.232`), while slightly lowering `SNU-423 Combo` `immune_score` (`1.097` $\to$ `1.051`).
 4. **Part 2 (`dong`) limitations:** Part 2 tested only `R1` (`rp=1.05, T=0.7`) and `R3` (`rp=1.05, T=0.3`) without an `R0` (`rp=1.0`) baseline or `raw_lfc`, and exhibited severe instability (`Ipatasertib` RoM swung from `0.42` in Stage A to `1.41` in `R1` and back to `0.39` in `R3`).
 
-*Full tables:* [`round13_tahoe_mitigation_summary.csv`](experiments/tahoe_drug_screen/results/round13_tahoe_mitigation_summary.csv), [`round13_dong_mitigation_summary.csv`](experiments/tahoe_drug_screen/results/round13_dong_mitigation_summary.csv).
+*Full tables:* [`round13_tahoe_mitigation_summary.csv`](../../experiments/tahoe_drug_screen/results/round13_tahoe_mitigation_summary.csv), [`round13_dong_mitigation_summary.csv`](../../experiments/tahoe_drug_screen/results/round13_dong_mitigation_summary.csv).
 
 ---
 
 ## 7. Complete Summary of Methodological Disclosures & Limitations
 
-- **Pseudoreplication & Multiple Testing:** All `10` PB20 controls per tumor line come from only `2–3` DMSO wells on a single plate (`pairwise r = 0.770–0.925` across all 9 lines; e.g., `SNU-423` mean `0.901`), and all `10` CD8⁺ T-cell pseudobulks come from a single healthy donor (`PBMC3k`, `pairwise r = 0.89–0.92`). BH-FDR `q`-values are reported alongside nominal `p`-values in [`verified_metrics.json`](scripts/verified_metrics.json).
+- **Pseudoreplication & Multiple Testing:** All `10` PB20 controls per tumor line come from only `2–3` DMSO wells on a single plate (`pairwise r = 0.770–0.925` across all 9 lines; e.g., `SNU-423` mean `0.901`), and all `10` CD8⁺ T-cell pseudobulks come from a single healthy donor (`PBMC3k`, `pairwise r = 0.89–0.92`). BH-FDR `q`-values are reported alongside nominal `p`-values in [`verified_metrics.json`](../../scripts/verified_metrics.json).
 - **Control & Context-Length History:** Rounds 4–9 for `COLO 205`, `HT-29`, `Hs 766T`, and `LOX-IMVI` originally used sparse single cells (remediated in Round 10, though legacy `fig2`, `fig5` Panel A, and `fig7` Panel B still plot single-cell `COLO 205`). Dense PB20 arms in Rounds 3/5/7/8 and Track 3 v3 ran with `max_model_len = 8192` and checked `gen_tokens >= 4096` instead of `finish_reason == "length"`, producing false `0.0%` truncation reports (single-cell R4–R8 arms had shorter prompts and logged `16%–45%`; Track 3 v2 logged `11/360`). Round 10 also ran at `max_model_len = 8192` (with `finish_reason` checked), while Rounds 11–13 used `max_model_len = 12288`.
 - **Units & OOD Scope:** `CellGemma` predicts natural-log (`log1p`) deltas whereas `Tahoe-100M` reports `log2FoldChange` (`1.44×` scale factor). All `Drug + IFN-γ` tumor combos and `Drug + Cytokine` `dong` T-cell runs are double-OOD and unvalidated experimentally.

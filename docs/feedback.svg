@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 300" width="1080" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How CellDuo tests feedback</title>
+  <desc id="desc">Two measured day-zero populations feed two forecasts. The control reuses the original sender signals. The two-way forecast updates both partners. Both are scored against the same separate measurements at 24 hours.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#71829a"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#08796b"/></marker>
+    <g id="aml">
+      <path d="M-32 -2 C-35 -23 -12 -38 7 -32 S34 -20 32 5 S7 37 -12 31 S-31 20 -32 -2Z" fill="#d8e0fa" stroke="#5365ab" stroke-width="2.5"/>
+      <path d="M-18 -7 Q-20 -21 -3 -20 C8 -18 22 -5 13 9 Q6 18 -7 13 T-18 -7" fill="#727fc4"/>
+      <g fill="#4e5f9d"><circle cx="20" cy="-10" r="2.5"/><circle cx="-11" cy="22" r="2.5"/><circle cx="-24" cy="5" r="2.5"/><circle cx="12" cy="18" r="2"/></g>
+    </g>
+    <g id="t">
+      <circle r="32" fill="#c2eee1" stroke="#08796b" stroke-width="2.5"/>
+      <circle cx="3" cy="-2" r="21" fill="#3d9e8d"/>
+      <path d="M-27 -17l-6 -5M-32 1l-8 -1M-26 18l-6 5M-6 32l-1 7M10 -31l2 -7M30 10l7 2" stroke-width="3" stroke="#08796b" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1080" height="300" rx="21" fill="#f4f7fb"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#192c48">
+    <g font-size="14" font-weight="bold" fill="#4a617b" letter-spacing="1.7">
+      <text x="37" y="41">01   DAY ZERO</text>
+      <text x="322" y="41">02   TWO FORECASTS</text>
+      <text x="821" y="41">03   AT 24 HOURS</text>
+    </g>
+    <use href="#aml" transform="translate(73 116)"/>
+    <use href="#t" transform="translate(73 216)"/>
+    <g font-size="20" font-weight="bold"><text x="126" y="111">AML</text><text x="126" y="211">T cells</text></g>
+    <g font-size="16" fill="#405974"><text x="126" y="136">RNA profile</text><text x="126" y="236">RNA profile</text></g>
+    <path d="M230 115H255Q266 115 266 126V205Q266 216 255 216H230 M266 165H281Q292 165 292 154V116Q292 110 300 110H312 M281 165Q292 165 292 176V219Q292 225 300 225H312" fill="none" stroke="#71829a" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M299 110H312" stroke="#71829a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="322" y="64" width="435" height="92" rx="13" fill="#fff" stroke="#c9d2e4"/>
+    <rect x="322" y="179" width="435" height="92" rx="13" fill="#e0f6ef" stroke="#93cfc1"/>
+    <use href="#aml" transform="translate(359 110) scale(.5)"/>
+    <use href="#t" transform="translate(433 110) scale(.5)"/>
+    <path d="M381 110H410" stroke="#71829a" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <use href="#aml" transform="translate(359 225) scale(.5)"/>
+    <use href="#t" transform="translate(433 225) scale(.5)"/>
+    <path d="M379 218Q396 203 412 218" fill="none" stroke="#08796b" stroke-width="2" marker-end="url(#green)"/>
+    <path d="M413 232Q396 247 380 232" fill="none" stroke="#08796b" stroke-width="2" marker-end="url(#green)"/>
+    <g font-size="21" font-weight="bold"><text x="472" y="104">Fixed sender</text><text x="472" y="219" fill="#095e56">Two-way feedback</text></g>
+    <g font-size="16" fill="#405974"><text x="472" y="130">Reuse each starting signal</text><text x="472" y="245">Update both partners together</text></g>
+    <path d="M764 110H777Q789 110 789 122V213Q789 225 777 225H764 M789 167H810" fill="none" stroke="#71829a" stroke-width="2" marker-end="url(#arrow)"/>
+    <g transform="translate(823 77)">
+      <g fill="#5365ab"><rect width="11" height="34" y="12" rx="2"/><rect width="11" height="46" x="43" rx="2"/><rect width="11" height="18" x="86" y="28" rx="2"/></g>
+      <g fill="#08796b"><rect width="11" height="26" x="15" y="20" rx="2"/><rect width="11" height="38" x="58" y="8" rx="2"/><rect width="11" height="23" x="101" y="23" rx="2"/></g>
+    </g>
+    <text x="821" y="164" font-size="21" font-weight="bold">Compare errors</text>
+    <g font-size="17" fill="#405974">
+      <text x="821" y="196">Same measurements</text>
+      <text x="821" y="222">Same gene panel</text>
+      <text x="821" y="248">Each population</text>
+    </g>
+  </g>
+</svg>

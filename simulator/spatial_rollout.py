@@ -1,6 +1,6 @@
 """N-cell 2D spatial tissue simulator powered by PairwiseCytoSigOperator.
 
-Scales the validated 2-population pairwise cytokine-response operator to arbitrary
+Extends the 2-population pairwise cytokine-response operator to arbitrary
 N-cell tissue geometries using distance-weighted paracrine diffusion graphs
 (zero self-coupling, permutation-invariant neighbor aggregation).
 """

@@ -1,6 +1,16 @@
 # Development benchmarks
 
-See [Frozen replay](#frozen-replay) for the current gate.
+See [Frozen replay](#frozen-replay) for the CytoSig evaluation. The [pilot results](../docs/RESULTS.md) cover both engines and identify previously opened studies.
+
+## CellGemma feedback
+
+Only day-zero profiles, external model assets and agreed design inputs belong in a prediction run. Record the panel, units, eligible controls, model revision, truncation policy and study exclusions before opening new outcomes. Freeze the trajectories and register the file digest independently. A notebook session with uploaded endpoints is appropriate for development only. For an independent evaluation, keep the scoring process separate.
+
+Score full-panel mean absolute error on the same population and horizon. Compare exchange to unchanged profiles, a fixed sender, the starting midpoint, 99% of each initial profile and shuffled sender genes. Where one-way trajectories are supplied, require both directions and score only the enabled receiver from each. A tie with any control fails. Neither population may be omitted. A lower error against unchanged expression alone does not isolate a feedback effect.
+
+In this two-population loop a disabled sender stays at baseline. With deterministic generation, the enabled receiver in a one-way run should follow its fixed-sender trajectory. Treat agreement as a consistency check. Explicit one-way trajectories were absent from the two archived CellGemma exports.
+
+The [batch scorer](replay_cellgemma_offline.py) reports per-pair wins. GSE254282 contains a duplicate raw library. See [the sensitivity analysis](../docs/RESULTS.md#duplicate-library) before interpreting averages.
 
 ## Historical controls, 19 December 2026
 
@@ -72,7 +82,7 @@ equal to their mean, so independent relaxation duplicates persistence there.
 | Stroma | .48380 | .47435 | .45530 | .55589 | .53612 |
 
 Simple exchange increases MAE in all six primary groups. This comparison
-tests a particular mixing rule. CellGemma inference remains pending.
+tests a particular mixing rule. The [CellGemma pilot](../docs/RESULTS.md) uses a different study.
 
 ## Compare a replay with the archived controls
 
