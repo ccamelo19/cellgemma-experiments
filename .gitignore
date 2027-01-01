@@ -1,4 +1,26 @@
+# Python and notebooks
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
 .DS_Store
+
+# Keep source matrices, model weights and generated runs outside version control.
+*.mtx
+*.mtx.gz
+*.h5ad
+*.npz
+*.safetensors
+*.tar
+*.tar.gz
+*.tsv.gz
+*.csv.gz
+*day0*.json.gz
+*cache*.json
+benchmarks/data/
+benchmarks/priors/
+data/
+runs/
+.env
+.env.*

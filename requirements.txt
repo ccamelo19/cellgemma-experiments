@@ -1,0 +1,3 @@
+# Local simulator and scoring tests. The saved-score demo uses the standard library.
+numpy>=1.26
+scipy>=1.13

@@ -1,0 +1,1361 @@
+{
+  "metadata": {
+    "config": {
+      "edge_aggregation": "expressed_mean",
+      "expressed_only": false,
+      "hill_km": 1.0,
+      "max_expression": 20.0,
+      "response_threshold": 0.25,
+      "step_scale": 0.25,
+      "subtract_autocrine": true
+    },
+    "numpy": "2.5.2",
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "rows": [
+      {
+        "arm": "standard",
+        "patient": "PAPZCL",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037180:aml",
+        "swapped_sender": "LV10_2441",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PAPZCL",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037180:lv10",
+        "swapped_sender": "PARCEV",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PAPZCL",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037181:aml",
+        "swapped_sender": "LV10_072",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PAPZCL",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037181:lv10",
+        "swapped_sender": "PARCEV",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCEV",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037184:aml",
+        "swapped_sender": "LV10_2441",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCEV",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037184:lv10",
+        "swapped_sender": "PARCHW",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCEV",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037185:aml",
+        "swapped_sender": "LV10_072",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCEV",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037185:lv10",
+        "swapped_sender": "PARCHW",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCHW",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037187:aml",
+        "swapped_sender": "LV10_2441",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCHW",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037187:lv10",
+        "swapped_sender": "PATISD",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCHW",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037188:aml",
+        "swapped_sender": "LV10_072",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PARCHW",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037188:lv10",
+        "swapped_sender": "PATISD",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PATISD",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037192:aml",
+        "swapped_sender": "LV10_2441",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PATISD",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037192:lv10",
+        "swapped_sender": "PAPZCL",
+        "tcell": "LV10_072",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PATISD",
+        "population": "aml",
+        "role": "outcome",
+        "sample_id": "GSM8037193:aml",
+        "swapped_sender": "LV10_072",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      },
+      {
+        "arm": "standard",
+        "patient": "PATISD",
+        "population": "lv10",
+        "role": "outcome",
+        "sample_id": "GSM8037193:lv10",
+        "swapped_sender": "PAPZCL",
+        "tcell": "LV10_2441",
+        "time_hours": "24"
+      }
+    ],
+    "seed": 1729,
+    "source_sha256": {
+      "centroid": "60a3152afe429a7dbb41fa0597ab9730141ce858af16a35f7063e64bfc239bde",
+      "diagnostics.py": "b01b0b1dbc2740e9915df590f8b860cfb66e2c04e7a101c18159153e9dca36d9",
+      "freeze_aml.py": "a4fb6622b9f6dc0bfc824581988d536c8400ebf8478c7060d6d16cf077b77a30",
+      "frozen_replay.py": "b04fbab06fd764a339576b1595127c739faca74939bb22317f031179c60796b7",
+      "import_aml.py": "d76fe0fd245ed828942b5e3c98fd0de2d8b78f217b5614ae5c882372ca5fc50d",
+      "initial.tsv": "e728c9b882150810fe9904159a7314a65e3c0e3e97dfd6b64c88636f8c618ac1",
+      "inputs.json": "ac54cbc886659f2e1823dfd1709c24c001d52ccc162a54cbe872f5c639b9cf06",
+      "lr": "2cb27253570178f7d90e61dd5eb424cf755d21f93e61f1f0513cc98307732eaa",
+      "pairwise_cytosig.py": "38d97bf01335d76ef7eab2560ca6aec946ba52919e932fe4f45487515eb6e6cb",
+      "run_cytosig_replay.py": "0fcfed8224cd3643664c5bf5af351ef00f61de6461c40b1d1e719e50dcd87e5b"
+    },
+    "steps": 4,
+    "study": "GSE254282"
+  },
+  "bundle_sha256": "074d20396d5ca0d9458d876990932847d88134639d0044b9902dc89c55934dfb",
+  "outcome_sha256": "636cedeb71b2ca2805180f51476e333c1b19800177e698a1b95aa75f32cc7ece",
+  "groups": [
+    {
+      "population": "aml",
+      "arm": "standard",
+      "hours": 24,
+      "primary": true,
+      "n": 8,
+      "mean_mae": {
+        "pooled": 0.28022213417100794,
+        "patient": 0.26714192348392707,
+        "independent": 0.2661594659233274,
+        "scale99": 0.2687382988111576,
+        "direct": 0.23701046211734972,
+        "candidate": 0.26613622377709345,
+        "partner_swap": 0.2661362585817795,
+        "sender_permutation": 0.2661442920282159
+      },
+      "scale99_delta_legacy": 0.03172783669380791,
+      "best_control": "direct",
+      "delta": 0.029125761659743732,
+      "paired_range": [
+        0.019411962171525465,
+        0.04196710930718142
+      ],
+      "improved_samples": 0,
+      "leave_one_out_delta": [
+        0.029795245037130796,
+        0.030513447300917762,
+        0.029152083938537514,
+        0.027291283424395484,
+        0.027920081605625036,
+        0.029635793879172763,
+        0.028911695490577725,
+        0.029786462601592723
+      ]
+    },
+    {
+      "population": "lv10",
+      "arm": "standard",
+      "hours": 24,
+      "primary": true,
+      "n": 8,
+      "mean_mae": {
+        "pooled": 0.177408603891952,
+        "patient": 0.18385262253344078,
+        "independent": 0.1776801780465779,
+        "scale99": 0.17836852578991969,
+        "direct": 0.20727342122547227,
+        "candidate": 0.17765009198175274,
+        "partner_swap": 0.17764970384639595,
+        "sender_permutation": 0.17765300784589033
+      },
+      "scale99_delta_legacy": 0.0009599218979676749,
+      "best_control": "pooled",
+      "delta": 0.00024148808980073433,
+      "paired_range": [
+        -0.00697486214943302,
+        0.0033261540998352213
+      ],
+      "improved_samples": 3,
+      "leave_one_out_delta": [
+        -0.0001991784830613392,
+        0.0012723952668341238,
+        0.0005116241054147248,
+        -0.0001512373650045608,
+        0.00021188823075497996,
+        -0.0001483467674619884,
+        0.00029330041810154576,
+        0.00014145931282836096
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "arm": "standard",
+      "patient": "PAPZCL",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037180:aml",
+      "swapped_sender": "LV10_2441",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.2854923827383559,
+          "topk_mae": 1.4339676876432474,
+          "sign_agree": 0.5876615393022049,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.1243493633589624
+        },
+        "patient": {
+          "full_mae": 0.231801407501115,
+          "topk_mae": 1.9414951733304961,
+          "sign_agree": 0.28455506680145354,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.2546100018508455,
+          "topk_mae": 1.5529832836786568,
+          "sign_agree": 0.6276331247780115,
+          "topk_sign_agree": 0.73,
+          "spearman_delta": 0.13400092178607234
+        },
+        "scale99": {
+          "full_mae": 0.25796533120015247,
+          "topk_mae": 1.5457374135154627,
+          "sign_agree": 0.6206387803611924,
+          "topk_sign_agree": 0.736,
+          "spearman_delta": 0.11119791879279271
+        },
+        "direct": {
+          "full_mae": 0.23015764747372455,
+          "topk_mae": 1.2671041782458308,
+          "sign_agree": 0.7128766973579956,
+          "topk_sign_agree": 0.808,
+          "spearman_delta": 0.3799118022994961
+        },
+        "candidate": {
+          "full_mae": 0.2545970254917588,
+          "topk_mae": 1.55294935824637,
+          "sign_agree": 0.6276604464358897,
+          "topk_sign_agree": 0.73,
+          "spearman_delta": 0.13409907337581842
+        },
+        "partner_swap": {
+          "full_mae": 0.2545983174559008,
+          "topk_mae": 1.5529492512190954,
+          "sign_agree": 0.6276604464358897,
+          "topk_sign_agree": 0.73,
+          "spearman_delta": 0.1341015026021091
+        },
+        "sender_permutation": {
+          "full_mae": 0.2546067204129784,
+          "topk_mae": 1.5529208636168983,
+          "sign_agree": 0.6276331247780115,
+          "topk_sign_agree": 0.73,
+          "spearman_delta": 0.1340124136846006
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PAPZCL",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037180:lv10",
+      "swapped_sender": "PARCEV",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.13755822278370078,
+          "topk_mae": 1.0309200550298778,
+          "sign_agree": 0.7193519302751291,
+          "topk_sign_agree": 0.8,
+          "spearman_delta": 0.38419178449426833
+        },
+        "patient": {
+          "full_mae": 0.15254470742607334,
+          "topk_mae": 1.2373606024715615,
+          "sign_agree": 0.3794705062703205,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.14085366053158418,
+          "topk_mae": 1.1066898134633054,
+          "sign_agree": 0.7193519302751291,
+          "topk_sign_agree": 0.8,
+          "spearman_delta": 0.38419178449426833
+        },
+        "scale99": {
+          "full_mae": 0.14259671116498712,
+          "topk_mae": 1.099888323539422,
+          "sign_agree": 0.6968388841834923,
+          "topk_sign_agree": 0.786,
+          "spearman_delta": 0.32561380964681863
+        },
+        "direct": {
+          "full_mae": 0.21678795408041562,
+          "topk_mae": 0.9430958662224178,
+          "sign_agree": 0.6295456408294855,
+          "topk_sign_agree": 0.748,
+          "spearman_delta": 0.20338803897896826
+        },
+        "candidate": {
+          "full_mae": 0.140884376883536,
+          "topk_mae": 1.1079683498053432,
+          "sign_agree": 0.7193519302751291,
+          "topk_sign_agree": 0.796,
+          "spearman_delta": 0.383930841746452
+        },
+        "partner_swap": {
+          "full_mae": 0.1408652366541296,
+          "topk_mae": 1.1078864495970233,
+          "sign_agree": 0.7193519302751291,
+          "topk_sign_agree": 0.796,
+          "spearman_delta": 0.38411295329766565
+        },
+        "sender_permutation": {
+          "full_mae": 0.1408751232355083,
+          "topk_mae": 1.108099416577592,
+          "sign_agree": 0.7193246086172509,
+          "topk_sign_agree": 0.798,
+          "spearman_delta": 0.3840419941889901
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PAPZCL",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037181:aml",
+      "swapped_sender": "LV10_072",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.26293225872036513,
+          "topk_mae": 1.334191164263068,
+          "sign_agree": 0.61020190705172,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.1695251278802782
+        },
+        "patient": {
+          "full_mae": 0.2125235299107789,
+          "topk_mae": 1.8441845491620343,
+          "sign_agree": 0.2707576295729625,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.2314907434204059,
+          "topk_mae": 1.446339106779391,
+          "sign_agree": 0.6437255812682714,
+          "topk_sign_agree": 0.746,
+          "spearman_delta": 0.17964515440352924
+        },
+        "scale99": {
+          "full_mae": 0.2346402830833775,
+          "topk_mae": 1.4374251919113394,
+          "sign_agree": 0.6348187207999781,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.1542316778616046
+        },
+        "direct": {
+          "full_mae": 0.21207326205449875,
+          "topk_mae": 1.1747639532554222,
+          "sign_agree": 0.7123029425425534,
+          "topk_sign_agree": 0.806,
+          "spearman_delta": 0.42301152597819874
+        },
+        "candidate": {
+          "full_mae": 0.23148522422602422,
+          "topk_mae": 1.446455593304006,
+          "sign_agree": 0.6437529029261495,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.17970218520018894
+        },
+        "partner_swap": {
+          "full_mae": 0.23148426058623642,
+          "topk_mae": 1.4464601961082726,
+          "sign_agree": 0.6437529029261495,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.17969867235505524
+        },
+        "sender_permutation": {
+          "full_mae": 0.23149126901330352,
+          "topk_mae": 1.446443430033392,
+          "sign_agree": 0.6437255812682714,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.17961392045529306
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PAPZCL",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037181:lv10",
+      "swapped_sender": "PARCEV",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.12983303198367763,
+          "topk_mae": 1.3362062311225922,
+          "sign_agree": 0.6680145351219912,
+          "topk_sign_agree": 0.324,
+          "spearman_delta": 0.05875984538796681
+        },
+        "patient": {
+          "full_mae": 0.11833768218955121,
+          "topk_mae": 1.2618662227766064,
+          "sign_agree": 0.337203901532745,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.12282912416816394,
+          "topk_mae": 1.308789677293517,
+          "sign_agree": 0.6680145351219912,
+          "topk_sign_agree": 0.324,
+          "spearman_delta": 0.05875984538796681
+        },
+        "scale99": {
+          "full_mae": 0.12396372482530507,
+          "topk_mae": 1.2938691266629743,
+          "sign_agree": 0.659107674653698,
+          "topk_sign_agree": 0.33,
+          "spearman_delta": 0.04307575740462535
+        },
+        "direct": {
+          "full_mae": 0.18574262784009704,
+          "topk_mae": 0.6329416454026605,
+          "sign_agree": 0.6370044534302342,
+          "topk_sign_agree": 0.904,
+          "spearman_delta": 0.23387870695747406
+        },
+        "candidate": {
+          "full_mae": 0.12285816983424461,
+          "topk_mae": 1.3095900387490487,
+          "sign_agree": 0.6679598918062348,
+          "topk_sign_agree": 0.32,
+          "spearman_delta": 0.0584082677815353
+        },
+        "partner_swap": {
+          "full_mae": 0.1228484293157885,
+          "topk_mae": 1.3095248068311411,
+          "sign_agree": 0.6680145351219912,
+          "topk_sign_agree": 0.32,
+          "spearman_delta": 0.058619996989588384
+        },
+        "sender_permutation": {
+          "full_mae": 0.12286016677968484,
+          "topk_mae": 1.3093204377652417,
+          "sign_agree": 0.6680145351219912,
+          "topk_sign_agree": 0.322,
+          "spearman_delta": 0.058600366635720755
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCEV",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037184:aml",
+      "swapped_sender": "LV10_2441",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.2938660636716464,
+          "topk_mae": 2.51224429273456,
+          "sign_agree": 0.6054479385809131,
+          "topk_sign_agree": 0.642,
+          "spearman_delta": 0.16650435161347607
+        },
+        "patient": {
+          "full_mae": 0.28346593838687056,
+          "topk_mae": 2.7813782344168323,
+          "sign_agree": 0.2773694707794869,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.2819412382888752,
+          "topk_mae": 2.652727432634498,
+          "sign_agree": 0.6531242315783722,
+          "topk_sign_agree": 0.58,
+          "spearman_delta": 0.160502948976205
+        },
+        "scale99": {
+          "full_mae": 0.28460943054524734,
+          "topk_mae": 2.653558068158476,
+          "sign_agree": 0.6435889729788804,
+          "topk_sign_agree": 0.56,
+          "spearman_delta": 0.12969970292635835
+        },
+        "direct": {
+          "full_mae": 0.2529697318810552,
+          "topk_mae": 2.117795038013832,
+          "sign_agree": 0.744050708997022,
+          "topk_sign_agree": 0.734,
+          "spearman_delta": 0.4381577571191884
+        },
+        "candidate": {
+          "full_mae": 0.2819112375892424,
+          "topk_mae": 2.651625657032562,
+          "sign_agree": 0.6532061965520067,
+          "topk_sign_agree": 0.582,
+          "spearman_delta": 0.16095967781109677
+        },
+        "partner_swap": {
+          "full_mae": 0.28191339426463025,
+          "topk_mae": 2.65167588154858,
+          "sign_agree": 0.6532061965520067,
+          "topk_sign_agree": 0.582,
+          "spearman_delta": 0.1609494780896105
+        },
+        "sender_permutation": {
+          "full_mae": 0.2819165501382899,
+          "topk_mae": 2.6519037192759596,
+          "sign_agree": 0.6531515532362504,
+          "topk_sign_agree": 0.582,
+          "spearman_delta": 0.16070020000877122
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCEV",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037184:lv10",
+      "swapped_sender": "PARCHW",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.20075011074640267,
+          "topk_mae": 2.5566004334152077,
+          "sign_agree": 0.6741892298024644,
+          "topk_sign_agree": 0.484,
+          "spearman_delta": 0.18749194432902908
+        },
+        "patient": {
+          "full_mae": 0.20186757599234753,
+          "topk_mae": 2.5885091224250147,
+          "sign_agree": 0.3290893691429196,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.19915740557222988,
+          "topk_mae": 2.5683389840966493,
+          "sign_agree": 0.6741892298024644,
+          "topk_sign_agree": 0.484,
+          "spearman_delta": 0.18749194432902908
+        },
+        "scale99": {
+          "full_mae": 0.20060399338233814,
+          "topk_mae": 2.5741954308278863,
+          "sign_agree": 0.6623316302833256,
+          "topk_sign_agree": 0.47,
+          "spearman_delta": 0.15821711716634818
+        },
+        "direct": {
+          "full_mae": 0.21378019045095425,
+          "topk_mae": 1.7945988236868804,
+          "sign_agree": 0.6815933990874566,
+          "topk_sign_agree": 0.856,
+          "spearman_delta": 0.3456578420757675
+        },
+        "candidate": {
+          "full_mae": 0.19910064672690544,
+          "topk_mae": 2.5666567830903633,
+          "sign_agree": 0.6743531597497336,
+          "topk_sign_agree": 0.488,
+          "spearman_delta": 0.18839098072939214
+        },
+        "partner_swap": {
+          "full_mae": 0.19910799092720188,
+          "topk_mae": 2.566891304178884,
+          "sign_agree": 0.6743531597497336,
+          "topk_sign_agree": 0.488,
+          "spearman_delta": 0.18834855672077636
+        },
+        "sender_permutation": {
+          "full_mae": 0.19910851958012893,
+          "topk_mae": 2.5671499259270347,
+          "sign_agree": 0.6743804814076119,
+          "topk_sign_agree": 0.49,
+          "spearman_delta": 0.18843383015507584
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCEV",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037185:aml",
+      "swapped_sender": "LV10_072",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.28449396823400863,
+          "topk_mae": 2.4078432180153797,
+          "sign_agree": 0.6112128083932133,
+          "topk_sign_agree": 0.678,
+          "spearman_delta": 0.16917197284814262
+        },
+        "patient": {
+          "full_mae": 0.27392823577275954,
+          "topk_mae": 2.7186064373472165,
+          "sign_agree": 0.27048441299418047,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.27265977470811487,
+          "topk_mae": 2.566674793192921,
+          "sign_agree": 0.6528783366574684,
+          "topk_sign_agree": 0.622,
+          "spearman_delta": 0.15708993523418568
+        },
+        "scale99": {
+          "full_mae": 0.2753089215965387,
+          "topk_mae": 2.5685958263518684,
+          "sign_agree": 0.6449277342149121,
+          "topk_sign_agree": 0.598,
+          "spearman_delta": 0.12774206005569647
+        },
+        "direct": {
+          "full_mae": 0.23066233181201215,
+          "topk_mae": 1.907458455768059,
+          "sign_agree": 0.7490778940466107,
+          "topk_sign_agree": 0.784,
+          "spearman_delta": 0.4932796757135496
+        },
+        "candidate": {
+          "full_mae": 0.27262944111919357,
+          "topk_mae": 2.5653045809478416,
+          "sign_agree": 0.652960301631103,
+          "topk_sign_agree": 0.626,
+          "spearman_delta": 0.15754047429136822
+        },
+        "partner_swap": {
+          "full_mae": 0.2726273138534539,
+          "topk_mae": 2.565241490069039,
+          "sign_agree": 0.652960301631103,
+          "topk_sign_agree": 0.626,
+          "spearman_delta": 0.157551000404445
+        },
+        "sender_permutation": {
+          "full_mae": 0.272630156777579,
+          "topk_mae": 2.5658569021186795,
+          "sign_agree": 0.6529056583153465,
+          "topk_sign_agree": 0.624,
+          "spearman_delta": 0.15728423331148095
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCEV",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037185:lv10",
+      "swapped_sender": "PARCHW",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.19657832118978075,
+          "topk_mae": 2.329378603608589,
+          "sign_agree": 0.6997076582607032,
+          "topk_sign_agree": 0.612,
+          "spearman_delta": 0.3154471607629984
+        },
+        "patient": {
+          "full_mae": 0.2095412935028624,
+          "topk_mae": 2.4415350233446698,
+          "sign_agree": 0.2935712139012595,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.19963023238834127,
+          "topk_mae": 2.3706386446248886,
+          "sign_agree": 0.6997076582607032,
+          "topk_sign_agree": 0.612,
+          "spearman_delta": 0.3154471607629984
+        },
+        "scale99": {
+          "full_mae": 0.1999423605608473,
+          "topk_mae": 2.368298929302007,
+          "sign_agree": 0.6901997213190897,
+          "topk_sign_agree": 0.598,
+          "spearman_delta": 0.29089540420392673
+        },
+        "direct": {
+          "full_mae": 0.21261317743319405,
+          "topk_mae": 1.6436301612949877,
+          "sign_agree": 0.6909647277396792,
+          "topk_sign_agree": 0.848,
+          "spearman_delta": 0.34684613140016074
+        },
+        "candidate": {
+          "full_mae": 0.19956888746321852,
+          "topk_mae": 2.3688249386287663,
+          "sign_agree": 0.6998715882079725,
+          "topk_sign_agree": 0.616,
+          "spearman_delta": 0.3163225329052766
+        },
+        "partner_swap": {
+          "full_mae": 0.19956912152932169,
+          "topk_mae": 2.368981491232608,
+          "sign_agree": 0.6999262315237289,
+          "topk_sign_agree": 0.616,
+          "spearman_delta": 0.3164196921665721
+        },
+        "sender_permutation": {
+          "full_mae": 0.19958032347289306,
+          "topk_mae": 2.3691591243416568,
+          "sign_agree": 0.699816944892216,
+          "topk_sign_agree": 0.614,
+          "spearman_delta": 0.3159877409088703
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCHW",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037187:aml",
+      "swapped_sender": "LV10_2441",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.2951559467870898,
+          "topk_mae": 2.619923107427975,
+          "sign_agree": 0.6290265293297997,
+          "topk_sign_agree": 0.666,
+          "spearman_delta": 0.2605238029725569
+        },
+        "patient": {
+          "full_mae": 0.298337735642505,
+          "topk_mae": 2.9119745078363386,
+          "sign_agree": 0.30135788639654654,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.2884191475057699,
+          "topk_mae": 2.760308873980884,
+          "sign_agree": 0.6814567907980656,
+          "topk_sign_agree": 0.634,
+          "spearman_delta": 0.2638197528307199
+        },
+        "scale99": {
+          "full_mae": 0.290307474464737,
+          "topk_mae": 2.7624063696215475,
+          "sign_agree": 0.6748995929072976,
+          "topk_sign_agree": 0.618,
+          "spearman_delta": 0.24528245387894462
+        },
+        "direct": {
+          "full_mae": 0.25082549930154663,
+          "topk_mae": 2.109141682005535,
+          "sign_agree": 0.7570558181470451,
+          "topk_sign_agree": 0.796,
+          "spearman_delta": 0.483323881522683
+        },
+        "candidate": {
+          "full_mae": 0.2883910213401212,
+          "topk_mae": 2.7590892616737692,
+          "sign_agree": 0.6814567907980656,
+          "topk_sign_agree": 0.634,
+          "spearman_delta": 0.26391910017401143
+        },
+        "partner_swap": {
+          "full_mae": 0.288391680217651,
+          "topk_mae": 2.759078994568717,
+          "sign_agree": 0.6814567907980656,
+          "topk_sign_agree": 0.634,
+          "spearman_delta": 0.2639241614730446
+        },
+        "sender_permutation": {
+          "full_mae": 0.2884010259550979,
+          "topk_mae": 2.7598821361034496,
+          "sign_agree": 0.6814841124559439,
+          "topk_sign_agree": 0.634,
+          "spearman_delta": 0.2639637284444817
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCHW",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037187:lv10",
+      "swapped_sender": "PATISD",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.21088608420655955,
+          "topk_mae": 2.706048074258014,
+          "sign_agree": 0.6860741509794814,
+          "topk_sign_agree": 0.48,
+          "spearman_delta": 0.24753113453207298
+        },
+        "patient": {
+          "full_mae": 0.21728726988655153,
+          "topk_mae": 2.7188541902776744,
+          "sign_agree": 0.32020983033250455,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.21138418595470854,
+          "topk_mae": 2.710759181062903,
+          "sign_agree": 0.6860741509794814,
+          "topk_sign_agree": 0.48,
+          "spearman_delta": 0.24753113453207298
+        },
+        "scale99": {
+          "full_mae": 0.21176926564130005,
+          "topk_mae": 2.716638342271601,
+          "sign_agree": 0.6764022840905987,
+          "topk_sign_agree": 0.462,
+          "spearman_delta": 0.2302037145252675
+        },
+        "direct": {
+          "full_mae": 0.21734364962246708,
+          "topk_mae": 1.876340100904241,
+          "sign_agree": 0.7085052320974837,
+          "topk_sign_agree": 0.816,
+          "spearman_delta": 0.3786614817329384
+        },
+        "candidate": {
+          "full_mae": 0.21133477130968054,
+          "topk_mae": 2.709202358246773,
+          "sign_agree": 0.6862380809267506,
+          "topk_sign_agree": 0.484,
+          "spearman_delta": 0.24838930131091524
+        },
+        "partner_swap": {
+          "full_mae": 0.2113421501494755,
+          "topk_mae": 2.7095350635264994,
+          "sign_agree": 0.6863200459003852,
+          "topk_sign_agree": 0.484,
+          "spearman_delta": 0.24852170730927453
+        },
+        "sender_permutation": {
+          "full_mae": 0.21134258701948866,
+          "topk_mae": 2.709042993211872,
+          "sign_agree": 0.6862380809267506,
+          "topk_sign_agree": 0.488,
+          "spearman_delta": 0.24834659995506683
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCHW",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037188:aml",
+      "swapped_sender": "LV10_072",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.28481779104589544,
+          "topk_mae": 2.449037869644804,
+          "sign_agree": 0.6515122537635584,
+          "topk_sign_agree": 0.824,
+          "spearman_delta": 0.3738746653676235
+        },
+        "patient": {
+          "full_mae": 0.31845281242696116,
+          "topk_mae": 3.06041550108868,
+          "sign_agree": 0.30761454605065436,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.2886395640259405,
+          "topk_mae": 2.716364012957075,
+          "sign_agree": 0.7130679489631431,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.38927256998783716
+        },
+        "scale99": {
+          "full_mae": 0.29104665938254626,
+          "topk_mae": 2.7159011848591526,
+          "sign_agree": 0.7038878719160678,
+          "topk_sign_agree": 0.742,
+          "spearman_delta": 0.35980658697140816
+        },
+        "direct": {
+          "full_mae": 0.2630565606140812,
+          "topk_mae": 2.2726447188179124,
+          "sign_agree": 0.7557170569110133,
+          "topk_sign_agree": 0.762,
+          "spearman_delta": 0.5164133140696431
+        },
+        "candidate": {
+          "full_mae": 0.2886120967378217,
+          "topk_mae": 2.715325567377765,
+          "sign_agree": 0.7130679489631431,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.38937574201552927
+        },
+        "partner_swap": {
+          "full_mae": 0.28861135856377745,
+          "topk_mae": 2.7152738997542203,
+          "sign_agree": 0.7130679489631431,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.38937970515285464
+        },
+        "sender_permutation": {
+          "full_mae": 0.28861537584893737,
+          "topk_mae": 2.715669715303908,
+          "sign_agree": 0.7131225922788995,
+          "topk_sign_agree": 0.744,
+          "spearman_delta": 0.3894924132991347
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PARCHW",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037188:lv10",
+      "swapped_sender": "PATISD",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.19940009748279958,
+          "topk_mae": 2.3682457631838036,
+          "sign_agree": 0.6970028141307615,
+          "topk_sign_agree": 0.616,
+          "spearman_delta": 0.3120354071797071
+        },
+        "patient": {
+          "full_mae": 0.21222922173429218,
+          "topk_mae": 2.4825198521998333,
+          "sign_agree": 0.28985546842982435,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.20243154043245892,
+          "topk_mae": 2.4102848511913963,
+          "sign_agree": 0.6970028141307615,
+          "topk_sign_agree": 0.616,
+          "spearman_delta": 0.3120354071797071
+        },
+        "scale99": {
+          "full_mae": 0.20278230103129552,
+          "topk_mae": 2.4078283612491513,
+          "sign_agree": 0.6875495205049043,
+          "topk_sign_agree": 0.6,
+          "spearman_delta": 0.28827216153124136
+        },
+        "direct": {
+          "full_mae": 0.22809733074354688,
+          "topk_mae": 1.7299927450073378,
+          "sign_agree": 0.6863473675582634,
+          "topk_sign_agree": 0.828,
+          "spearman_delta": 0.2983805707813125
+        },
+        "candidate": {
+          "full_mae": 0.20237042957343934,
+          "topk_mae": 2.4086276977991163,
+          "sign_agree": 0.697221387393787,
+          "topk_sign_agree": 0.62,
+          "spearman_delta": 0.3130122442026072
+        },
+        "partner_swap": {
+          "full_mae": 0.20238115423055184,
+          "topk_mae": 2.408996409305481,
+          "sign_agree": 0.6971667440780307,
+          "topk_sign_agree": 0.618,
+          "spearman_delta": 0.312756450436022
+        },
+        "sender_permutation": {
+          "full_mae": 0.20237563876814602,
+          "topk_mae": 2.4087672802140525,
+          "sign_agree": 0.6971394224201525,
+          "topk_sign_agree": 0.618,
+          "spearman_delta": 0.3126595220281681
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PATISD",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037192:aml",
+      "swapped_sender": "LV10_2441",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.2664773876073783,
+          "topk_mae": 2.3682343466540687,
+          "sign_agree": 0.6156389169694817,
+          "topk_sign_agree": 0.692,
+          "spearman_delta": 0.21516562949419588
+        },
+        "patient": {
+          "full_mae": 0.257615732786026,
+          "topk_mae": 2.6003169751951205,
+          "sign_agree": 0.2867407994317095,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.25457327064642626,
+          "topk_mae": 2.492442393703728,
+          "sign_agree": 0.668397038332286,
+          "topk_sign_agree": 0.62,
+          "spearman_delta": 0.2112548978167423
+        },
+        "scale99": {
+          "full_mae": 0.2565569487108092,
+          "topk_mae": 2.4961564142703803,
+          "sign_agree": 0.659244282943089,
+          "topk_sign_agree": 0.596,
+          "spearman_delta": 0.18243636765361937
+        },
+        "direct": {
+          "full_mae": 0.2239240133855813,
+          "topk_mae": 1.914121460912295,
+          "sign_agree": 0.7617551433020956,
+          "topk_sign_agree": 0.81,
+          "spearman_delta": 0.5006598184645584
+        },
+        "candidate": {
+          "full_mae": 0.254548238229487,
+          "topk_mae": 2.491150992740145,
+          "sign_agree": 0.6684516816480424,
+          "topk_sign_agree": 0.624,
+          "spearman_delta": 0.2114930880502737
+        },
+        "partner_swap": {
+          "full_mae": 0.25454991970994567,
+          "topk_mae": 2.491260291042033,
+          "sign_agree": 0.6684243599901643,
+          "topk_sign_agree": 0.622,
+          "spearman_delta": 0.21141221280333733
+        },
+        "sender_permutation": {
+          "full_mae": 0.2545638016824683,
+          "topk_mae": 2.491592031892994,
+          "sign_agree": 0.6684243599901643,
+          "topk_sign_agree": 0.624,
+          "spearman_delta": 0.21137423469030014
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PATISD",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037192:lv10",
+      "swapped_sender": "PAPZCL",
+      "tcell": "LV10_072",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.16869505788391714,
+          "topk_mae": 2.419302056553215,
+          "sign_agree": 0.6956640528947297,
+          "topk_sign_agree": 0.444,
+          "spearman_delta": 0.26929524740983096
+        },
+        "patient": {
+          "full_mae": 0.17478001539117108,
+          "topk_mae": 2.4299084819841394,
+          "sign_agree": 0.3342531624818994,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.1686019637167137,
+          "topk_mae": 2.4232039424135694,
+          "sign_agree": 0.6956640528947297,
+          "topk_sign_agree": 0.444,
+          "spearman_delta": 0.26929524740983096
+        },
+        "scale99": {
+          "full_mae": 0.16856589083854204,
+          "topk_mae": 2.4298104467840105,
+          "sign_agree": 0.6912379443184612,
+          "topk_sign_agree": 0.43,
+          "spearman_delta": 0.26638567927295476
+        },
+        "direct": {
+          "full_mae": 0.1862130112557361,
+          "topk_mae": 1.5638790396280298,
+          "sign_agree": 0.7054725280730034,
+          "topk_sign_agree": 0.828,
+          "spearman_delta": 0.4160743701712464
+        },
+        "candidate": {
+          "full_mae": 0.16857385967561217,
+          "topk_mae": 2.421962696176591,
+          "sign_agree": 0.6958553044998771,
+          "topk_sign_agree": 0.448,
+          "spearman_delta": 0.27002727889321076
+        },
+        "partner_swap": {
+          "full_mae": 0.1685707754842721,
+          "topk_mae": 2.4215756505840376,
+          "sign_agree": 0.6958279828419989,
+          "topk_sign_agree": 0.448,
+          "spearman_delta": 0.2700551654414917
+        },
+        "sender_permutation": {
+          "full_mae": 0.1685676724313755,
+          "topk_mae": 2.421686646360542,
+          "sign_agree": 0.6958279828419989,
+          "topk_sign_agree": 0.45,
+          "spearman_delta": 0.27006893459395087
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PATISD",
+      "population": "aml",
+      "role": "outcome",
+      "sample_id": "GSM8037193:aml",
+      "swapped_sender": "LV10_072",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.26854127456332366,
+          "topk_mae": 2.335148029873533,
+          "sign_agree": 0.6229611212808394,
+          "topk_sign_agree": 0.69,
+          "spearman_delta": 0.22810262385817126
+        },
+        "patient": {
+          "full_mae": 0.2610099954444002,
+          "topk_mae": 2.58428378935598,
+          "sign_agree": 0.2825332641184667,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.25694198694024123,
+          "topk_mae": 2.4636184722755705,
+          "sign_agree": 0.671129204120106,
+          "topk_sign_agree": 0.614,
+          "spearman_delta": 0.22468196899174878
+        },
+        "scale99": {
+          "full_mae": 0.2594713415058527,
+          "topk_mae": 2.467685326953657,
+          "sign_agree": 0.6605010792054862,
+          "topk_sign_agree": 0.592,
+          "spearman_delta": 0.19042323163880892
+        },
+        "direct": {
+          "full_mae": 0.2324146504162979,
+          "topk_mae": 1.9718368708875134,
+          "sign_agree": 0.7438048140761181,
+          "topk_sign_agree": 0.77,
+          "spearman_delta": 0.480594881199684
+        },
+        "candidate": {
+          "full_mae": 0.25691550548309866,
+          "topk_mae": 2.4624649953681104,
+          "sign_agree": 0.6711565257779842,
+          "topk_sign_agree": 0.616,
+          "spearman_delta": 0.22484032805988552
+        },
+        "partner_swap": {
+          "full_mae": 0.25691382400264007,
+          "topk_mae": 2.4623493910581393,
+          "sign_agree": 0.6711838474358625,
+          "topk_sign_agree": 0.618,
+          "spearman_delta": 0.22492244190832777
+        },
+        "sender_permutation": {
+          "full_mae": 0.25692943639707216,
+          "topk_mae": 2.462955129964713,
+          "sign_agree": 0.6711838474358625,
+          "topk_sign_agree": 0.618,
+          "spearman_delta": 0.22483357276592816
+        }
+      }
+    },
+    {
+      "arm": "standard",
+      "patient": "PATISD",
+      "population": "lv10",
+      "role": "outcome",
+      "sample_id": "GSM8037193:lv10",
+      "swapped_sender": "PAPZCL",
+      "tcell": "LV10_2441",
+      "time_hours": "24",
+      "metrics": {
+        "pooled": {
+          "full_mae": 0.17556790485877785,
+          "topk_mae": 2.4286656313661954,
+          "sign_agree": 0.6970574574465178,
+          "topk_sign_agree": 0.52,
+          "spearman_delta": 0.2787132567930043
+        },
+        "patient": {
+          "full_mae": 0.18423321414467697,
+          "topk_mae": 2.4793874619869163,
+          "sign_agree": 0.30406273052648836,
+          "topk_sign_agree": 0.0,
+          "spearman_delta": null
+        },
+        "independent": {
+          "full_mae": 0.17655331160842272,
+          "topk_mae": 2.447325150070139,
+          "sign_agree": 0.6970574574465178,
+          "topk_sign_agree": 0.52,
+          "spearman_delta": 0.2787132567930043
+        },
+        "scale99": {
+          "full_mae": 0.1767239588747422,
+          "topk_mae": 2.452242125493085,
+          "sign_agree": 0.6889702467145706,
+          "topk_sign_agree": 0.49,
+          "spearman_delta": 0.26425654105369717
+        },
+        "direct": {
+          "full_mae": 0.19760942837736709,
+          "topk_mae": 1.6086945611419787,
+          "sign_agree": 0.6929045654490315,
+          "topk_sign_agree": 0.838,
+          "spearman_delta": 0.3480709487867123
+        },
+        "candidate": {
+          "full_mae": 0.17650959438738517,
+          "topk_mae": 2.4458830403343534,
+          "sign_agree": 0.6971121007622743,
+          "topk_sign_agree": 0.524,
+          "spearman_delta": 0.27908384835272937
+        },
+        "partner_swap": {
+          "full_mae": 0.17651277248042635,
+          "topk_mae": 2.4455936403181666,
+          "sign_agree": 0.6971667440780307,
+          "topk_sign_agree": 0.526,
+          "spearman_delta": 0.279222801924114
+        },
+        "sender_permutation": {
+          "full_mae": 0.17651403147989742,
+          "topk_mae": 2.445622973425943,
+          "sign_agree": 0.6971667440780307,
+          "topk_sign_agree": 0.524,
+          "spearman_delta": 0.2792121505447245
+        }
+      }
+    }
+  ],
+  "direct_minus_transwell": {},
+  "archive_match": null,
+  "primary_groups": 2,
+  "wins": 0,
+  "development_follow_up": false
+}
